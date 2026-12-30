@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>華麗與蒼涼之間：張愛玲的作品風格與文學成就</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay (Kiln) */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (Non-Latin first per design_foundation) */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* Shared semantic tokens */
+      --positive: #3b593f;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.4rem + 3vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: var(--space-md) 0 0;
+    }
+
+    .prose-muted {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0;
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+      text-transform: none;
+    }
+
+    .label-mono {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    /* Kiln defining treatments */
+    .hero-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+
+    .hero-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      line-height: 1.3;
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.16em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.25;
+      border-radius: var(--rounded);
+      user-select: none;
+    }
+
+    /* Anchor summary strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      margin: var(--space-xs) 0;
+    }
+
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Section divider */
+    .narrative-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+    }
+
+    .section-header-block {
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Section 1: Dual-Track Style Comparator */
+    .lens-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-lg) 0 var(--space-md);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      border: var(--rule-sumi);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn:active:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    .btn-primary,
+    .btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled),
+    .btn.is-active:hover:not(:disabled) {
+      background-color: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .dialogue-banner {
+      background-color: var(--surface-container);
+      border-left: 2px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .dialogue-banner-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .dialogue-banner-text {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .dual-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .genre-column-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-sumi);
+      margin-bottom: var(--space-md);
+    }
+
+    .genre-column-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .trait-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .trait-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      transition: background-color var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .trait-card.is-highlighted {
+      background-color: var(--surface-container);
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+
+    .trait-card.is-dimmed {
+      opacity: 0.48;
+    }
+
+    .trait-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .trait-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .trait-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    .trait-body {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+    }
+
+    .trait-works {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    .work-pill {
+      font-size: 0.8rem;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+
+    /* Section 2: Motif & Cinema Lab */
+    .lab-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    .specimen-selector-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .specimen-btn {
+      width: 100%;
+      min-height: 52px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: none;
+      border-left: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .specimen-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .specimen-btn.is-selected {
+      background-color: var(--surface-container);
+      border-left: 2px solid var(--tertiary);
+    }
+
+    .specimen-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .specimen-btn.is-selected .specimen-num {
+      color: var(--tertiary);
+    }
+
+    .specimen-btn-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      display: block;
+    }
+
+    .specimen-btn-sub {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .specimen-stage {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .stage-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+
+    .stage-work-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.35rem;
+      margin: 0;
+    }
+
+    .stage-diagram-box {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+    }
+
+    .stage-diagram-box svg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      display: block;
+    }
+
+    .stage-analysis-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .analysis-cell {
+      background-color: var(--background);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-top: var(--rule-sumi);
+    }
+
+    .analysis-cell h4 {
+      font-family: var(--font-headline);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 0 0 var(--space-xs);
+      color: var(--secondary);
+    }
+
+    .analysis-cell p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+
+    /* Section 3: Achievements & Chang Studies Trajectory */
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .achievement-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .achievement-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin: 0;
+    }
+
+    .critic-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-lg);
+      font-size: 0.95rem;
+    }
+
+    .critic-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .critic-table td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    /* Interactive Chang Studies Trajectory */
+    .trajectory-panel {
+      margin-top: var(--space-xl);
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .trajectory-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .step-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-top: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .step-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .step-btn.is-active {
+      border-top-color: var(--tertiary);
+      background-color: var(--surface-container);
+    }
+
+    .step-btn-era {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .step-btn.is-active .step-btn-era {
+      color: var(--tertiary);
+    }
+
+    .step-btn-label {
+      display: block;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-top: var(--space-xs);
+    }
+
+    .trajectory-detail {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .trajectory-svg-wrap {
+      min-height: 180px;
+      display: grid;
+      place-items: center;
+    }
+
+    .trajectory-svg-wrap svg {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+    }
+
+    /* Section 4: Literary Competency Check */
+    .quiz-container {
+      margin-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+    }
+
+    .quiz-score-readout {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .quiz-question {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.08rem;
+      margin: var(--space-xs) 0 var(--space-md);
+      line-height: 1.5;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      font-size: 0.94rem;
+      line-height: 1.45;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .quiz-opt-btn.is-correct {
+      background-color: var(--surface-container);
+      border: 1px solid var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+
+    .quiz-opt-btn.is-wrong {
+      background-color: var(--surface-container);
+      border: 1px solid var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 2px solid var(--secondary);
+      background-color: var(--background);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      display: none;
+    }
+
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+
+    .quiz-feedback.is-error {
+      border-left-color: var(--error);
+    }
+
+    /* Footer source note */
+    .source-footer {
+      padding-top: var(--space-lg);
+      border-top: var(--rule-sumi);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-item.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .dual-columns,
+      .lab-layout,
+      .stage-analysis-grid,
+      .trajectory-detail {
+        grid-template-columns: 1fr;
+      }
+      .trajectory-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+      }
+      .trajectory-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- 卷首題記 -->
+    <header class="hero-header">
+      <div>
+        <div class="hero-kicker-row">
+          <span class="tag">高中國文〔一〕・課中導讀</span>
+          <span class="tag">散文流言體 × 現代小說美學</span>
+        </div>
+        <h1 class="display">華麗與蒼涼之間：張愛玲的作品風格與文學成就</h1>
+        <p class="subhead-moss">從〈天才夢〉的早慧自剖出發，透視張愛玲如何以「一身俗骨」書寫亂世凡情，並以電影運鏡與意象象徵開創跨時代的「張學」版圖。</p>
+        <p class="prose">張愛玲的文學魅力在於一種強烈的張力：表面是十里洋場的華美服飾、紅樓式的雕梁畫棟與機敏靈動的市井語調；骨子裡卻浸透了末世的蒼涼、人性的荒誕以及對生命處境的冷冽叩問。透過「散文」與「小說」雙軌並讀，我們能看見她如何把日常微塵提煉為二十世紀華文文學最精緻也最深邃的風景。</p>
+      </div>
+      <div class="seal-stamp" aria-label="單元印記：第十一課 天才夢">第十一課・天才夢</div>
+    </header>
+
+    <section aria-label="核心學習架構概覽" class="summary-strip">
+      <div class="washi-card">
+        <span class="label">文類雙軌</span>
+        <div class="value">02 類</div>
+        <p class="note">「流言體」散文與現代小說並駕齊驅，各具四項鮮明美學特徵。</p>
+      </div>
+      <div class="washi-card">
+        <span class="label">技法特徵</span>
+        <div class="value">08 項</div>
+        <p class="note">貫通東西視點、新舊語言鎔鑄、具象象徵與反高潮電影蒙太奇。</p>
+      </div>
+      <div class="washi-card">
+        <span class="label">文學定位</span>
+        <div class="value">03 維度</div>
+        <p class="note">白話散文巔峰、人世終極關懷，以及跨地域的「張學」研究體系。</p>
+      </div>
+    </section>
+
+    <!-- 第一節：雙軌美學解剖 -->
+    <section class="narrative-section reveal-item" aria-labelledby="sec-style-heading">
+      <div class="section-header-block">
+        <span class="label">一、作品風格對照</span>
+        <h2 id="sec-style-heading" class="section-heading">散文寫凡情與俗世，小說如何在華美表象下揭示蒼涼？</h2>
+        <p class="prose-muted">張愛玲的散文與小說並非各自孤立，而是同一雙眼睛在不同文類中的折射。點選下方「跨文類美學透鏡」，觀察散文筆調與小說技法的對應共振。</p>
+      </div>
+
+      <div class="lens-toolbar" role="group" aria-label="跨文類美學透鏡篩選">
+        <button type="button" class="btn is-active" id="lens-all" onclick="setStyleLens('all')">全部展現（8 項特徵）</button>
+        <button type="button" class="btn" id="lens-eastwest" onclick="setStyleLens('eastwest')">東西視點 × 中西兼融</button>
+        <button type="button" class="btn" id="lens-desolation" onclick="setStyleLens('desolation')">末世蒼涼 × 荒誕諷世</button>
+        <button type="button" class="btn" id="lens-desire" onclick="setStyleLens('desire')">女性凡情 × 細膩意象</button>
+        <button type="button" class="btn" id="lens-rhythm" onclick="setStyleLens('rhythm')">新舊語言 × 電影運鏡</button>
+      </div>
+
+      <div class="dialogue-banner" id="dialogue-banner" aria-live="polite">
+        <h3 class="dialogue-banner-title" id="dialogue-title">雙軌總覽：散文的機敏觀照與小說的深層心理</h3>
+        <p class="dialogue-banner-text" id="dialogue-desc">在散文中，張愛玲以「一身俗骨」貼近柴米油鹽與現代都市，語調機趣而帶末世蒼涼；轉入小說時，她將這份對世俗細節的敏銳，轉化為《紅樓夢》般的陳設鋪排、西方心理描寫與詩化象徵，讓人物命運在景物與光影中浮現。</p>
+      </div>
+
+      <div class="dual-columns">
+        <div>
+          <div class="genre-column-head">
+            <h3 class="genre-column-title">散文風格</h3>
+            <span class="label">流言體・都市與凡情</span>
+          </div>
+          <div class="trait-list" id="prose-traits"></div>
+        </div>
+
+        <div>
+          <div class="genre-column-head">
+            <h3 class="genre-column-title">小說風格</h3>
+            <span class="label">中西兼融・意象與運鏡</span>
+          </div>
+          <div class="trait-list" id="fiction-traits"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第二節：意象與運鏡實驗室 -->
+    <section class="narrative-section reveal-item" aria-labelledby="sec-lab-heading">
+      <div class="section-header-block">
+        <span class="label">二、代表文本細讀</span>
+        <h2 id="sec-lab-heading" class="section-heading">抽象情感如何被具象為「藍月」、「鏡影」與反高潮的停格？</h2>
+        <p class="prose-muted">張愛玲極少空泛說教，她讓人物的情慾、老去、偽善與命運轉折寄託於物件與光影。選取左側任一部課本舉例的作品，查看意象象徵與電影式敘事的結構圖解。</p>
+      </div>
+
+      <div class="lab-layout">
+        <div class="specimen-selector-list" id="specimen-list" role="listbox" aria-label="張愛玲代表文本標本"></div>
+
+        <article class="specimen-stage" id="specimen-stage" aria-live="polite">
+          <div class="stage-meta-row">
+            <div>
+              <span class="label" id="stage-category">小說意象與敘事分析</span>
+              <h3 class="stage-work-title" id="stage-title">《第一爐香》</h3>
+            </div>
+            <span class="tag" id="stage-tag">中西兼融・意象獨特</span>
+          </div>
+
+          <div class="stage-diagram-box" id="stage-diagram" aria-label="文本結構與意象示意圖"></div>
+
+          <div class="stage-analysis-grid">
+            <div class="analysis-cell">
+              <h4>文本具象細節</h4>
+              <p id="stage-detail"></p>
+            </div>
+            <div class="analysis-cell">
+              <h4>深層美學與心理意涵</h4>
+              <p id="stage-meaning"></p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 第三節：文學成就與張學演進 -->
+    <section class="narrative-section reveal-item" aria-labelledby="sec-ach-heading">
+      <div class="section-header-block">
+        <span class="label">三、文學成就與歷史定位</span>
+        <h2 id="sec-ach-heading" class="section-heading">為何曾被視為「通俗文學」的創作，最終成為跨越地域的「張學」？</h2>
+        <p class="prose-muted">張愛玲的文學成就橫跨散文高度、小說哲思與學術典範的建立。她的書寫不只是時代風華的記錄，更是對現代人性與文明荒蕪的終極提問。</p>
+      </div>
+
+      <div class="achievement-grid">
+        <article class="achievement-card">
+          <span class="label">成就 01・散文</span>
+          <h3 class="achievement-title">散文精緻有味，精品迭出</h3>
+          <p class="prose-muted">散文創作貫串張愛玲一生，評家以「流言體」稱其散文。她能從生活細瑣中提煉機敏與詩意，在白話散文史上佔有無可取代的高度。</p>
+        </article>
+
+        <article class="achievement-card">
+          <span class="label">成就 02・小說</span>
+          <h3 class="achievement-title">小說呈現對人世的終極關懷</h3>
+          <p class="prose-muted">以冷冽筆觸揭示現代人性與文明的荒蕪，洞察愛情與婚姻的悲劇循環。她筆下並非進步樂園，而是人在慾望與命運囚禁中追尋真情與自我的掙扎——如《傾城之戀》以戰火毀滅文明卻拯救愛情的矛盾，叩問存在意義。</p>
+        </article>
+
+        <article class="achievement-card">
+          <span class="label">成就 03・學術史</span>
+          <h3 class="achievement-title">「張學」成為現代文學重要研究領域</h3>
+          <p class="prose-muted">結合傳奇經歷、離散時空與融合中西美學的創作，使張愛玲超越大眾與學院的二元對立，成為探討女性書寫、文化身分與現代文學的關鍵領域。</p>
+        </article>
+      </div>
+
+      <table class="critic-table" aria-label="名家對張愛玲散文之評價">
+        <thead>
+          <tr>
+            <th>評論者</th>
+            <th>核心觀點</th>
+            <th>文學史意義</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>譚惟翰</strong></td>
+            <td>道其散文讀起來「比小說有味」。</td>
+            <td>肯定其散文敘事節奏、機趣觀察與情感張力不遜於虛構小說。</td>
+          </tr>
+          <tr>
+            <td><strong>王安憶</strong></td>
+            <td>「大約在近代的白話散文中，張愛玲的文字是最精緻最聰明的。」</td>
+            <td>點出其新舊語彙鎔鑄的精準度、修辭靈動與慧黠智性之美。</td>
+          </tr>
+          <tr>
+            <td><strong>陳子善</strong></td>
+            <td>「哪怕張愛玲沒寫過一篇小說，她的散文也能使她躋身二十世紀最優秀的中國作家之列。」</td>
+            <td>確認其「流言體」散文獨立於小說之外的經典地位。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 互動「張學」跨時代演進圖譜 -->
+      <div class="trajectory-panel" aria-labelledby="traj-heading">
+        <span class="label">「張學」跨地域、跨時代演進</span>
+        <h3 id="traj-heading" class="trait-title" style="margin-top: var(--space-xs);">點擊四個關鍵階段，追蹤張愛玲文學評價的歷史轉折</h3>
+
+        <div class="trajectory-steps" role="tablist" aria-label="張學演進階段">
+          <button type="button" class="step-btn is-active" id="traj-btn-0" onclick="selectTrajectory(0)">
+            <span class="step-btn-era">階段一・早年</span>
+            <span class="step-btn-label">通俗文學視角</span>
+          </button>
+          <button type="button" class="step-btn" id="traj-btn-1" onclick="selectTrajectory(1)">
+            <span class="step-btn-era">階段二・戰後</span>
+            <span class="step-btn-label">重獲文壇評價</span>
+          </button>
+          <button type="button" class="step-btn" id="traj-btn-2" onclick="selectTrajectory(2)">
+            <span class="step-btn-era">階段三・1970 年代</span>
+            <span class="step-btn-label">臺灣「張愛玲熱」</span>
+          </button>
+          <button type="button" class="step-btn" id="traj-btn-3" onclick="selectTrajectory(3)">
+            <span class="step-btn-era">階段四・跨地域發展</span>
+            <span class="step-btn-label">「張學」理論體系</span>
+          </button>
+        </div>
+
+        <div class="trajectory-detail" aria-live="polite">
+          <div>
+            <span class="label" id="traj-detail-era">早年創作時期</span>
+            <h4 class="trait-title" id="traj-detail-title" style="margin: var(--space-xs) 0 var(--space-sm);">從不被主流重視的「通俗文學」起步</h4>
+            <p class="prose-muted" id="traj-detail-desc" style="margin: 0;"></p>
+          </div>
+          <div class="trajectory-svg-wrap" id="traj-svg-wrap" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第四節：課後素養檢測 -->
+    <section class="narrative-section reveal-item" aria-labelledby="sec-quiz-heading">
+      <div class="section-header-block">
+        <span class="label">四、課中學習檢核</span>
+        <h2 id="sec-quiz-heading" class="section-heading">文本風格與成就辨識練習</h2>
+        <p class="prose-muted">依據本課四、作品風格與成就內容設計五道情境題，檢視你對張愛玲散文、小說技法與「張學」發展的掌握度。</p>
+      </div>
+
+      <div class="quiz-header-bar">
+        <div class="quiz-score-readout" id="quiz-score">已完成 0 / 5 題・答對 0 題</div>
+        <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuiz(this)">重新作答</button>
+      </div>
+
+      <div class="quiz-container" id="quiz-container"></div>
+    </section>
+
+    <footer class="source-footer">
+      <span>資料來源：高中國文〔一〕第十一課〈天才夢〉（四、作品風格與成就）教材文本整理</span>
+      <span>互動敘事導讀・繁體中文版</span>
+    </footer>
+  </main>
+
+  <script>
+    // 1. Data definitions using backtick template literals (defensive_js.md)
+    const proseTraitsData = [
+      {
+        id: `p1`,
+        num: `01`,
+        lens: `desolation`,
+        title: `兼具蒼涼與現代感`,
+        body: `散文具強烈現代感，從都市生活中提淬別有意趣的觀察與體會，又綰接亂世浮沉的感慨，在生機盎然的機敏觀照外，另添蒼涼的末世情懷，觸及一代人的敏感神經。`,
+        works: [`都市生活觀察`, `末世情懷`]
+      },
+      {
+        id: `p2`,
+        num: `02`,
+        lens: `eastwest`,
+        title: `兼顧東、西方雙重視點`,
+        body: `一直保持中、英文互寫習慣並延續至晚年。一方面向西方人展示華人的文化櫥窗，一方面向華人抒發民族情感；既創造了西方人眼中的「他者」，又揭開華人自身的「人民記憶」。`,
+        works: [`中英文互寫`, `文化櫥窗與人民記憶`]
+      },
+      {
+        id: `p3`,
+        num: `03`,
+        lens: `desire`,
+        title: `呈現獨立女性生活觀`,
+        body: `自稱「一身俗骨」，樂於書寫俗世與凡情，從柴米油鹽、肥皂與太陽之間尋找生活真味。作為第一代自食其力的女性作家，筆下女人細膩真實，有愛、有慾、有軟弱也有尊嚴，藉獨身女子、公寓生活、菜市場趣事映現人生百態。`,
+        works: [`柴米油鹽與肥皂`, `獨身女子・公寓生活`]
+      },
+      {
+        id: `p4`,
+        num: `04`,
+        lens: `rhythm`,
+        title: `鎔鑄新、舊語言，成為個人特色`,
+        body: `以新、舊語言交融見長，承繼古典文學的流暢底蘊，又巧妙融入現代語感與西化修辭，使文字既有詩意又具鮮明節奏。古典韻味中透出現代的孤寂，充滿諷刺與慧黠之美。`,
+        works: [`古典底蘊`, `現代語感與西化修辭`]
+      }
+    ];
+
+    const fictionTraitsData = [
+      {
+        id: `f1`,
+        num: `01`,
+        lens: `eastwest`,
+        title: `中西兼融、勇於實驗`,
+        body: `精研中西文學，故事架構與人物塑造承襲中國古典小說與戲曲傳統，語調常帶說書氣息；居家陳設與服飾描寫帶有《紅樓夢》華麗神韻並融入現代諷世意味。同時吸收西方心理描寫與敘事技巧，以環境、聲音、動作烘托人物內心。`,
+        works: [`《第一爐香》開篇說書`, `《紅樓夢》神韻`]
+      },
+      {
+        id: `f2`,
+        num: `02`,
+        lens: `desire`,
+        title: `情感細膩、意象獨特`,
+        body: `善以具象事物描摹抽象情感，讓人物命運與心理在景物中浮現。運用金鎖、茉莉、繡在屏風上的鳥等象徵物，凝煉詩化、憂鬱又濃烈的意象，使情感更具層次。`,
+        works: [`《第一爐香》藍月如火`, `《金鎖記》鏡影`, `《傾城之戀》流蘇照鏡`]
+      },
+      {
+        id: `f3`,
+        num: `03`,
+        lens: `desolation`,
+        title: `表象蒼涼、內蘊荒誕`,
+        body: `以冷靜筆觸描寫人生，卻在細節中顯現荒謬諷刺的幽默，並常以奇異比喻揭示現實空洞。筆下的世界華美而凋敗，在華麗蒼涼的表象之下，蘊含荒誕的人間面貌。`,
+        works: [`《花凋》墓碑銘文`, `《紅玫瑰與白玫瑰》振保`]
+      },
+      {
+        id: `f4`,
+        num: `04`,
+        lens: `rhythm`,
+        title: `電影語言，敘事迴盪`,
+        body: `善以鏡頭切換、光影變化與蒙太奇節奏呈現人物心境。敘事結構常違反傳統高潮起伏原則，以「反高潮」的留白與停格結尾，使故事於餘韻中迴盪，形成深遠的電影式敘事美學。`,
+        works: [`《金鎖記》窗影淡入淡出`, `《色，戒》行刺前動情`, `《半生緣》重逢無語`]
+      }
+    ];
+
+    const lensDialogues = {
+      all: {
+        title: `雙軌總覽：散文的機敏觀照與小說的深層心理`,
+        desc: `在散文中，張愛玲以「一身俗骨」貼近柴米油鹽與現代都市，語調機趣而帶末世蒼涼；轉入小說時，她將這份對世俗細節的敏銳，轉化為《紅樓夢》般的陳設鋪排、西方心理描寫與詩化象徵，讓人物命運在景物與光影中浮現。`
+      },
+      eastwest: {
+        title: `共振一：從中英文互寫的「雙重視點」到小說「中西兼融」`,
+        desc: `散文裡兼顧東、西方視點（向西方展示文化櫥窗、向華人抒發人民記憶），到了小說便化為更自覺的形式實驗：外殼承襲中國章回說書與《紅樓夢》服飾空間美學，內核卻注入西方現代心理描寫與環境烘托。`
+      },
+      desolation: {
+        title: `共振二：從散文「末世情懷」到小說「華美表象下的荒誕」`,
+        desc: `散文中都市生機與亂世蒼涼並置，在小說裡進一步冷卻為諷刺幽默——無論是《花凋》詩意卻空洞的墓碑銘文，抑或振保表面端正、私下荒唐的偽善，都在華美凋敗的佈景下露出荒誕的本質。`
+      },
+      desire: {
+        title: `共振三：從「獨立女性生活觀」到「具象化的情感與慾望」`,
+        desc: `散文裡直視女人的愛、慾、軟弱與尊嚴，從肥皂、太陽、菜市場映現人生；進入小說後，這股對女性心事的洞見化為藍月、鏡影、金鎖、茉莉與屏風上的鳥，讓抽象心理在具體物件上顯影。`
+      },
+      rhythm: {
+        title: `共振四：從「新舊語言節奏」到「電影蒙太奇與停格美學」`,
+        desc: `散文中古典底蘊與西化修辭交織出鮮明節奏；在小說中，這種節奏感擴展為鏡頭切換與光影流動——時間可以在窗影與鏡中「淡入淡出」，結局則以反高潮的沉默與停格留下漫長餘韻。`
+      }
+    };
+
+    const specimensData = [
+      {
+        id: `lust`,
+        work: `《第一爐香》`,
+        subtitle: `開篇香煙說書・藍月如火`,
+        category: `小說技法標本 01`,
+        tags: `中西兼融・意象獨特`,
+        detail: `開篇便以香煙引出故事，洋溢市井說書氣息；居家陳設與服飾描寫承繼《紅樓夢》的華麗神韻。關鍵場景裡「藍月如火」的奇異視覺意象映照人物內心。`,
+        meaning: `以古典傳統為底、現代諷世為骨；「藍月如火」以具象的冷焰象徵情慾燃起與理智崩解，讓讀者從感官直接觸及人物的心理失序。`,
+        diagramType: `moon`
+      },
+      {
+        id: `cangue`,
+        work: `《金鎖記》`,
+        subtitle: `鏡影老去・十年窗影淡入淡出`,
+        category: `小說技法標本 02`,
+        tags: `意象獨特・電影語言`,
+        detail: `運用「金鎖」與「鏡影」作為核心象徵，並以窗影搖曳、鏡中人老的鏡頭切換，將十年的漫長歲月壓縮在一瞬的淡入淡出之中。`,
+        meaning: `鏡影映照七巧老去的悲涼，金鎖則具象化她被金錢與慾望囚禁的命運；電影蒙太奇節奏讓時間的流逝化作無聲的視覺壓迫。`,
+        diagramType: `montage`
+      },
+      {
+        id: `city`,
+        work: `《傾城之戀》`,
+        subtitle: `流蘇照鏡・戰火毀滅與拯救`,
+        category: `小說技法標本 03`,
+        tags: `意象獨特・終極關懷`,
+        detail: `白流蘇照鏡的瞬間成為生活轉變的契機；全篇在戰火毀滅都市文明的宏大崩壞背景中，反襯出男女之間愛情的成立。`,
+        meaning: `照鏡是女性自我覺醒與命運轉折的象徵；以「毀滅文明卻拯救愛情」的極端矛盾情境，叩問人在時代傾頹之下的存在意義。`,
+        diagramType: `mirror`
+      },
+      {
+        id: `wither`,
+        work: `《花凋》`,
+        subtitle: `川嫦墓碑上詩意的銘文`,
+        category: `小說技法標本 04`,
+        tags: `表象蒼涼・內蘊荒誕`,
+        detail: `川嫦死後，墓碑上刻著看似充滿詩意與哀榮的銘文，成為全篇最冷靜也最尖銳的細節對照。`,
+        meaning: `華美詩意的墓誌銘與她生前遭受家族冷落、病痛凋零的處境形成荒謬反差，直接反諷人生的虛妄與世俗的虛飾。`,
+        diagramType: `irony`
+      },
+      {
+        id: `roses`,
+        work: `《紅玫瑰與白玫瑰》`,
+        subtitle: `振保的端正表象與荒唐私情`,
+        category: `小說技法標本 05`,
+        tags: `表象蒼涼・內蘊荒誕`,
+        detail: `主人公振保在社會與家庭面前表現得極為端正守禮，私底下卻沉溺於荒唐的情感算計與慾望游移。`,
+        meaning: `張愛玲以不帶道德說教的冷冽筆觸，透過「表面端正、私下荒唐」的雙重面孔，無情揭露現代人性的偽善與精神空洞。`,
+        diagramType: `dual`
+      },
+      {
+        id: `anticlimax`,
+        work: `《色，戒》與《半生緣》`,
+        subtitle: `行刺前動情・重逢沉默無語`,
+        category: `小說技法標本 06`,
+        tags: `電影語言・敘事迴盪`,
+        detail: `違反傳統小說「衝突—最高潮—解決」的線性結構：《色，戒》裡王佳芝在行刺前突然動情；《半生緣》歷經多年滄桑重逢卻只剩沉默無語。`,
+        meaning: `兩者皆以「反高潮」的留白與停格收束，不給出激昂的戲劇宣洩，反而像電影定格畫面般讓餘韻在讀者心中長時間迴盪。`,
+        diagramType: `anticlimax`
+      }
+    ];
+
+    const trajectoryData = [
+      {
+        era: `階段一・早年時期`,
+        title: `從不被主流重視的「通俗文學」起步`,
+        desc: `張愛玲早年作品多刊載於通俗刊物，題材聚焦都市男女情愛與家族瑣事，當時曾被主流文壇視為「通俗文學」，未獲得應有的文學史評價。`,
+        stageIndex: 0
+      },
+      {
+        era: `階段二・戰後時期`,
+        title: `憑藉獨特語言與人性洞察重獲評價`,
+        desc: `歷經時代動盪後，評論界與讀者重新審視她作品中極度精準的語言藝術與冷冽的人性洞察力，張愛玲的文學價值開始從「通俗」走向「經典」。`,
+        stageIndex: 1
+      },
+      {
+        era: `階段三・1970 年代臺灣`,
+        title: `臺灣文壇率先掀起「張愛玲熱」`,
+        desc: `自一九七○年代起，臺灣文壇率先掀起「張愛玲熱」，學者與作家群推崇其美學風格與思想深度，使她成為兼具大眾魅力與學術價值的現象級作家。`,
+        stageIndex: 2
+      },
+      {
+        era: `階段四・香港、大陸與國際`,
+        title: `跨地域交流奠定「張學」理論體系`,
+        desc: `隨後香港與中國大陸相繼投入研究，透過國際學術交流與出版奠定「張學」體系；她的離散軌跡與多元創作，使「張學」成為探討女性書寫、文化身分與現代文學的重要領域。`,
+        stageIndex: 3
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        q: `1. 張愛玲的小說常在華麗蒼涼的表象下揭露人間荒誕。請問課文中舉出哪部作品以「墓碑上詩意的銘文」反諷人生的虛妄？`,
+        options: [`《花凋》中的川嫦`, `《金鎖記》中的七巧`, `《第一爐香》中的藍月`, `《傾城之戀》中的流蘇`],
+        correct: 0,
+        explain: `依據課文「表象蒼涼、內蘊荒誕」一項：《花凋》中川嫦墓碑上詩意的銘文，正是用以反諷人生的虛妄。`
+      },
+      {
+        q: `2. 關於張愛玲小說的「電影語言，敘事迴盪」特色，下列哪一項最符合課文對《色，戒》與《半生緣》結尾的說明？`,
+        options: [
+          `採用線性高潮疊起的大團圓收尾`,
+          `以反高潮的留白與停格結尾，使故事於餘韻中回盪`,
+          `完全承襲中國古典戲曲的說書大結局`,
+          `以長篇大論的作者旁白直接點破主題`
+        ],
+        correct: 1,
+        explain: `課文指出，張愛玲的敘事結構常違反傳統高潮起伏原則，《色，戒》王佳芝行刺前動情與《半生緣》重逢沉默無語，皆以反高潮的留白與停格結尾。`
+      },
+      {
+        q: `3. 評家以「流言體」稱呼張愛玲的散文。課文中哪一位作家盛讚：「大約在近代的白話散文中，張愛玲的文字是最精緻最聰明的。」？`,
+        options: [`譚惟翰`, `陳子善`, `王安憶`, `夏志清`],
+        correct: 2,
+        explain: `課文「散文精緻有味，精品迭出」明確引用：作家王安憶認為張愛玲在近代白話散文中的文字「是最精緻最聰明的」；譚惟翰稱其散文比小說有味，陳子善則推崇其散文足以躋身二十世紀最優秀中國作家之列。`
+      },
+      {
+        q: `4. 張愛玲曾自稱「一身俗骨」，樂於從柴米油鹽、肥皂、菜市場趣事與公寓生活中尋找真味。這項寫作取向主要體現她散文的哪一種風格？`,
+        options: [
+          `兼顧東、西方雙重視點`,
+          `呈現獨立女性生活觀`,
+          `表象蒼涼、內蘊荒誕`,
+          `電影語言，敘事迴盪`
+        ],
+        correct: 1,
+        explain: `作為第一代自食其力的女性作家，張愛玲在散文中以「一身俗骨」書寫獨身女子、公寓生活與女人心事，展現鮮明且獨立的女性生活觀。`
+      },
+      {
+        q: `5. 關於「張學」成為現代文學重要研究領域的發展歷程，自一九七○年代起是由哪一個地區率先掀起「張愛玲熱」？`,
+        options: [`香港文壇`, `中國大陸文壇`, `臺灣文壇`, `歐美漢學界`],
+        correct: 2,
+        explain: `課文指出：自一九七○年代起，臺灣文壇率先掀起「張愛玲熱」，隨後香港與中國大陸相繼投入研究，並透過國際交流奠定「張學」理論體系。`
+      }
+    ];
+
+    // Track state cleanly without web storage
+    let activeLens = `all`;
+    let activeSpecimenId = `lust`;
+    let activeTrajectoryIdx = 0;
+    const quizAnswers = {};
+
+    // Render Section 1 cards
+    function renderDualTraits() {
+      const proseContainer = document.getElementById(`prose-traits`);
+      const fictionContainer = document.getElementById(`fiction-traits`);
+      if (!proseContainer || !fictionContainer) return;
+
+      proseContainer.innerHTML = proseTraitsData.map(function (item) {
+        const isMatch = activeLens === `all` || item.lens === activeLens;
+        const cardClass = activeLens === `all`
+          ? `trait-card`
+          : (isMatch ? `trait-card is-highlighted` : `trait-card is-dimmed`);
+        const pills = item.works.map(function (w) {
+          return `<span class="work-pill">${w}</span>`;
+        }).join(``);
+        return `
+          <article class="${cardClass}">
+            <div class="trait-card-header">
+              <h4 class="trait-title">${item.title}</h4>
+              <span class="trait-index">散文 ${item.num}</span>
+            </div>
+            <p class="trait-body">${item.body}</p>
+            <div class="trait-works">${pills}</div>
+          </article>
+        `;
+      }).join(``);
+
+      fictionContainer.innerHTML = fictionTraitsData.map(function (item) {
+        const isMatch = activeLens === `all` || item.lens === activeLens;
+        const cardClass = activeLens === `all`
+          ? `trait-card`
+          : (isMatch ? `trait-card is-highlighted` : `trait-card is-dimmed`);
+        const pills = item.works.map(function (w) {
+          return `<span class="work-pill">${w}</span>`;
+        }).join(``);
+        return `
+          <article class="${cardClass}">
+            <div class="trait-card-header">
+              <h4 class="trait-title">${item.title}</h4>
+              <span class="trait-index">小說 ${item.num}</span>
+            </div>
+            <p class="trait-body">${item.body}</p>
+            <div class="trait-works">${pills}</div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function setStyleLens(lensKey) {
+      activeLens = lensKey;
+      const lensIds = [`all`, `eastwest`, `desolation`, `desire`, `rhythm`];
+      lensIds.forEach(function (id) {
+        const btn = document.getElementById(`lens-${id}`);
+        if (btn) {
+          if (id === lensKey) {
+            btn.classList.add(`is-active`);
+          } else {
+            btn.classList.remove(`is-active`);
+          }
+        }
+      });
+
+      const info = lensDialogues[lensKey] || lensDialogues.all;
+      const titleEl = document.getElementById(`dialogue-title`);
+      const descEl = document.getElementById(`dialogue-desc`);
+      if (titleEl) titleEl.textContent = info.title;
+      if (descEl) descEl.textContent = info.desc;
+
+      renderDualTraits();
+    }
+
+    // Build bespoke SVG diagrams per literary specimen using only CSS variables
+    function buildSpecimenSvg(type) {
+      if (type === `moon`) {
+        return `
+          <svg viewBox="0 0 480 180" role="img" aria-label="藍月如火與古典說書結構對照圖">
+            <rect x="20" y="20" width="190" height="140" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="36" y="48" fill="var(--secondary)" font-size="12" font-family="var(--font-label)">敘事外殼・古典底蘊</text>
+            <text x="36" y="78" fill="var(--on-surface)" font-size="15" font-weight="600" font-family="var(--font-headline)">開篇香煙說書 × 紅樓陳設</text>
+            <line x1="36" y1="96" x2="180" y2="96" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text x="36" y="122" fill="var(--on-surface-variant)" font-size="12" font-family="var(--font-body)">市井風情與華麗物質感</text>
+
+            <line x1="210" y1="90" x2="262" y2="90" stroke="var(--outline)" stroke-width="1.5"/>
+            <polygon points="262,85 272,90 262,95" fill="var(--outline)"/>
+
+            <rect x="272" y="20" width="188" height="140" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <circle cx="424" cy="54" r="18" fill="none" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <circle cx="424" cy="54" r="10" fill="var(--tertiary)" opacity="0.25"/>
+            <text x="288" y="48" fill="var(--tertiary)" font-size="12" font-family="var(--font-label)">心理象徵・西方技法</text>
+            <text x="288" y="78" fill="var(--on-surface)" font-size="15" font-weight="600" font-family="var(--font-headline)">「藍月如火」</text>
+            <line x1="288" y1="96" x2="440" y2="96" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text x="288" y="122" fill="var(--on-surface-variant)" font-size="12" font-family="var(--font-body)">情慾燃起與理智崩解</text>
+          </svg>
+        `;
+      }
+      if (type === `montage`) {
+        return `
+          <svg viewBox="0 0 480 180" role="img" aria-label="金鎖記十年歲月蒙太奇淡入淡出示意圖">
+            <rect x="20" y="30" width="120" height="110" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="40" y1="50" x2="120" y2="120" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <line x1="65" y1="45" x2="130" y2="105" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <text x="32" y="54" fill="var(--secondary)" font-size="12" font-family="var(--font-label)">鏡頭 01</text>
+            <text x="32" y="126" fill="var(--on-surface)" font-size="14" font-weight="600" font-family="var(--font-headline)">窗影搖曳</text>
+
+            <text x="158" y="88" fill="var(--tertiary)" font-size="12" font-family="var(--font-label)">淡入淡出</text>
+            <line x1="146" y1="96" x2="218" y2="96" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+            <rect x="224" y="30" width="120" height="110" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <ellipse cx="284" cy="84" rx="26" ry="34" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="236" y="54" fill="var(--secondary)" font-size="12" font-family="var(--font-label)">鏡頭 02</text>
+            <text x="236" y="132" fill="var(--on-surface)" font-size="14" font-weight="600" font-family="var(--font-headline)">鏡中人老</text>
+
+            <line x1="344" y1="85" x2="368" y2="85" stroke="var(--outline)" stroke-width="1.5"/>
+            <rect x="368" y="42" width="94" height="86" fill="var(--background)" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <text x="380" y="72" fill="var(--tertiary)" font-size="12" font-family="var(--font-label)">蒙太奇效果</text>
+            <text x="380" y="96" fill="var(--on-surface)" font-size="13" font-weight="600" font-family="var(--font-headline)">十年歲月</text>
+            <text x="380" y="114" fill="var(--on-surface-variant)" font-size="12" font-family="var(--font-body)">在一瞬流逝</text>
+          </svg>
+        `;
+      }
+      if (type === `mirror`) {
+        return `
+          <svg viewBox="0 0 480 180" role="img" aria-label="傾城之戀照鏡轉折與戰火矛盾示意圖">
+            <rect x="24" y="26" width="136" height="128" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="40" y="54" fill="var(--secondary)" font-size="12" font-family="var(--font-label)">微觀個人意象</text>
+            <text x="40" y="84" fill="var(--on-surface)" font-size="15" font-weight="600" font-family="var(--font-headline)">流蘇照鏡</text>
+            <text x="40" y="112" fill="var(--on-surface-variant)" font-size="12" font-family="var(--font-body)">成為生活轉變契機</text>
+
+            <line x1="160" y1="90" x2="210" y2="90" stroke="var(--outline)" stroke-width="1.5"/>
+            <polygon points="210,85 220,90 210,95" fill="var(--outline)"/>
+
+            <rect x="220" y="26" width="236" height="128" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <text x="238" y="54" fill="var(--tertiary)" font-size="12" font-family="var(--font-label)">宏觀終極關懷・存在矛盾</text>
+            <text x="238" y="84" fill="var(--on-surface)" font-size="15" font-weight="600" font-family="var(--font-headline)">戰火毀滅文明 ⇄ 拯救愛情</text>
+            <line x1="238" y1="100" x2="438" y2="100" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text x="238" y="124" fill="var(--on-surface-variant)" font-size="12" font-family="var(--font-body)">在崩壞中追尋真情與自我，叩問存在意義</text>
+          </svg>
+        `;
+      }
+      if (type === `irony`) {
+        return `
+          <svg viewBox="0 0 480 180" role="img" aria-label="花凋表象詩意與內裡虛妄反差圖">
+            <rect x="30" y="24" width="420" height="58" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="48" y="48" fill="var(--secondary)" font-size="12" font-family="var(--font-label)">表象層・華麗詩意</text>
+            <text x="48" y="69" fill="var(--on-surface)" font-size="14" font-weight="600" font-family="var(--font-headline)">川嫦墓碑上詩意優美的銘文</text>
+
+            <line x1="240" y1="82" x2="240" y2="102" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <text x="252" y="96" fill="var(--tertiary)" font-size="12" font-family="var(--font-label)">冷冽反諷</text>
+
+            <rect x="30" y="102" width="420" height="58" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <text x="48" y="126" fill="var(--tertiary)" font-size="12" font-family="var(--font-label)">內裡層・荒誕現實</text>
+            <text x="48" y="147" fill="var(--on-surface)" font-size="14" font-weight="600" font-family="var(--font-headline)">揭露現實空洞與人生的虛妄</text>
+          </svg>
+        `;
+      }
+      if (type === `dual`) {
+        return `
+          <svg viewBox="0 0 480 180" role="img" aria-label="紅玫瑰與白玫瑰振保雙重面孔對照圖">
+            <rect x="28" y="30" width="194" height="120" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="46" y="58" fill="var(--secondary)" font-size="12" font-family="var(--font-label)">社會面具</text>
+            <text x="46" y="88" fill="var(--on-surface)" font-size="16" font-weight="600" font-family="var(--font-headline)">表面端正</text>
+            <text x="46" y="118" fill="var(--on-surface-variant)" font-size="12" font-family="var(--font-body)">合乎禮教規範的好人形象</text>
+
+            <line x1="240" y1="30" x2="240" y2="150" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 4"/>
+
+            <rect x="258" y="30" width="194" height="120" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <text x="276" y="58" fill="var(--tertiary)" font-size="12" font-family="var(--font-label)">真實慾望</text>
+            <text x="276" y="88" fill="var(--on-surface)" font-size="16" font-weight="600" font-family="var(--font-headline)">私下荒唐</text>
+            <text x="276" y="118" fill="var(--on-surface-variant)" font-size="12" font-family="var(--font-body)">揭露人性偽善與荒謬面貌</text>
+          </svg>
+        `;
+      }
+      // anticlimax
+      return `
+        <svg viewBox="0 0 480 180" role="img" aria-label="傳統高潮曲線與張愛玲反高潮停格曲線對比圖">
+          <line x1="36" y1="140" x2="444" y2="140" stroke="var(--outline)" stroke-width="1"/>
+          <path d="M 44 134 Q 180 120 260 36 Q 320 96 420 126" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="220" y="28" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">傳統高潮起伏曲線</text>
+
+          <path d="M 44 134 C 130 122, 220 92, 290 88" fill="none" stroke="var(--tertiary)" stroke-width="2.5"/>
+          <circle cx="290" cy="88" r="5" fill="var(--tertiary)"/>
+          <line x1="290" y1="88" x2="424" y2="88" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="2 5"/>
+          <text x="298" y="76" fill="var(--tertiary)" font-size="12" font-weight="600" font-family="var(--font-headline)">反高潮停格・留白餘韻</text>
+          <text x="298" y="108" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-body)">行刺前動情／重逢沉默無語</text>
+        </svg>
+      `;
+    }
+
+    function renderSpecimenList() {
+      const listEl = document.getElementById(`specimen-list`);
+      if (!listEl) return;
+
+      listEl.innerHTML = specimensData.map(function (sp, idx) {
+        const isSel = sp.id === activeSpecimenId;
+        return `
+          <button type="button" class="specimen-btn ${isSel ? `is-selected` : ``}" onclick="selectSpecimen('${sp.id}')">
+            <span class="specimen-num">0${idx + 1}</span>
+            <span>
+              <span class="specimen-btn-title">${sp.work}</span>
+              <span class="specimen-btn-sub">${sp.subtitle}</span>
+            </span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function selectSpecimen(id) {
+      activeSpecimenId = id;
+      renderSpecimenList();
+
+      const sp = specimensData.find(function (item) { return item.id === id; }) || specimensData[0];
+      const catEl = document.getElementById(`stage-category`);
+      const titleEl = document.getElementById(`stage-title`);
+      const tagEl = document.getElementById(`stage-tag`);
+      const diagEl = document.getElementById(`stage-diagram`);
+      const detailEl = document.getElementById(`stage-detail`);
+      const meaningEl = document.getElementById(`stage-meaning`);
+
+      if (catEl) catEl.textContent = sp.category;
+      if (titleEl) titleEl.textContent = sp.work;
+      if (tagEl) tagEl.textContent = sp.tags;
+      if (diagEl) diagEl.innerHTML = buildSpecimenSvg(sp.diagramType);
+      if (detailEl) detailEl.textContent = sp.detail;
+      if (meaningEl) meaningEl.textContent = sp.meaning;
+    }
+
+    // Section 3: Chang Studies trajectory
+    function buildTrajectorySvg(idx) {
+      const nodes = [
+        { x: 48, label: `通俗文學` },
+        { x: 146, label: `戰後重估` },
+        { x: 244, label: `臺灣熱潮` },
+        { x: 342, label: `「張學」體系` }
+      ];
+      const activeX = nodes[idx].x;
+      const lines = `<line x1="48" y1="90" x2="342" y2="90" stroke="var(--outline-variant)" stroke-width="2"/>` +
+        `<line x1="48" y1="90" x2="${activeX}" y2="90" stroke="var(--secondary)" stroke-width="2.5"/>`;
+
+      const circles = nodes.map(function (n, i) {
+        const isCurrent = i === idx;
+        const isPast = i < idx;
+        const fill = isCurrent ? `var(--tertiary)` : (isPast ? `var(--secondary)` : `var(--background)`);
+        const stroke = isCurrent ? `var(--tertiary)` : `var(--outline)`;
+        const textFill = isCurrent ? `var(--tertiary)` : `var(--on-surface)`;
+        const yText = i % 2 === 0 ? 58 : 130;
+        return `
+          <circle cx="${n.x}" cy="90" r="${isCurrent ? 9 : 6}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+          <text x="${n.x}" y="${yText}" text-anchor="middle" fill="${textFill}" font-size="12" font-weight="${isCurrent ? 700 : 500}" font-family="var(--font-headline)">${n.label}</text>
+        `;
+      }).join(``);
+
+      return `<svg viewBox="0 0 390 165" aria-hidden="true">${lines}${circles}</svg>`;
+    }
+
+    function selectTrajectory(idx) {
+      activeTrajectoryIdx = idx;
+      for (let i = 0; i < trajectoryData.length; i++) {
+        const btn = document.getElementById(`traj-btn-${i}`);
+        if (btn) {
+          if (i === idx) {
+            btn.classList.add(`is-active`);
+          } else {
+            btn.classList.remove(`is-active`);
+          }
+        }
+      }
+      const item = trajectoryData[idx] || trajectoryData[0];
+      const eraEl = document.getElementById(`traj-detail-era`);
+      const titleEl = document.getElementById(`traj-detail-title`);
+      const descEl = document.getElementById(`traj-detail-desc`);
+      const svgEl = document.getElementById(`traj-svg-wrap`);
+
+      if (eraEl) eraEl.textContent = item.era;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+      if (svgEl) svgEl.innerHTML = buildTrajectorySvg(idx);
+    }
+
+    // Section 4: Literary competency quiz
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      container.innerHTML = quizQuestions.map(function (item, qIdx) {
+        const chosen = quizAnswers[qIdx];
+        const hasChosen = typeof chosen === `number`;
+        const isCorrect = hasChosen && chosen === item.correct;
+
+        const optsHtml = item.options.map(function (opt, oIdx) {
+          let cls = `quiz-opt-btn`;
+          if (hasChosen) {
+            if (oIdx === item.correct) {
+              cls += ` is-correct`;
+            } else if (oIdx === chosen) {
+              cls += ` is-wrong`;
+            }
+          }
+          return `<button type="button" class="${cls}" ${hasChosen ? `disabled` : ``} onclick="answerQuiz(${qIdx}, ${oIdx})">${opt}</button>`;
+        }).join(``);
+
+        const fbClass = hasChosen
+          ? (isCorrect ? `quiz-feedback is-visible` : `quiz-feedback is-visible is-error`)
+          : `quiz-feedback`;
+        const fbPrefix = hasChosen ? (isCorrect ? `答對了：` : `再思考：`) : ``;
+
+        return `
+          <article class="quiz-card">
+            <span class="label">第 0${qIdx + 1} 題</span>
+            <h3 class="quiz-question">${item.q}</h3>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="${fbClass}">${fbPrefix}${item.explain}</div>
+          </article>
+        `;
+      }).join(``);
+
+      updateQuizScore();
+    }
+
+    function updateQuizScore() {
+      const scoreEl = document.getElementById(`quiz-score`);
+      if (!scoreEl) return;
+      const answeredCount = Object.keys(quizAnswers).length;
+      let correctCount = 0;
+      Object.keys(quizAnswers).forEach(function (k) {
+        const idx = Number(k);
+        if (quizAnswers[idx] === quizQuestions[idx].correct) {
+          correctCount += 1;
+        }
+      });
+      scoreEl.textContent = `已完成 ${answeredCount} / ${quizQuestions.length} 題・答對 ${correctCount} 題`;
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (typeof quizAnswers[qIdx] === `number`) return;
+      quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再按一次確認清空`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重新作答`;
+      Object.keys(quizAnswers).forEach(function (k) {
+        delete quizAnswers[k];
+      });
+      renderQuiz();
+    }
+
+    // IntersectionObserver for gentle reveal
+    function initRevealObserver() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(function (el) { el.classList.add(`is-revealed`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-revealed`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach(function (el) { observer.observe(el); });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      renderDualTraits();
+      selectSpecimen(`lust`);
+      selectTrajectory(0);
+      renderQuiz();
+      initRevealObserver();
+    });
+  </script>
+</body>
+</html>

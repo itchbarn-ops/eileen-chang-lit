@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>天才夢的實底與蒼涼——張愛玲七十五年文學行旅</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln style tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 2. Shared foundation tokens */
+      --positive: #3e5f44;
+      --warning: #8a6f48;
+      --focus: var(--primary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.35rem + 3vw, 3.625rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      overflow-x: clip;
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+      font-style: normal;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .kicker-latin {
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    /* Masthead / Title block */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-xl);
+      align-items: start;
+      padding-bottom: var(--space-2xl);
+      border-bottom: var(--rule-linen);
+    }
+    .masthead-title {
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      font-weight: 600;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+    }
+    .masthead-lede {
+      margin-top: var(--space-lg);
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+
+    /* Treatment 1: Vertical cinnabar catalog seal */
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.16em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      line-height: 1.3;
+      user-select: none;
+      justify-self: end;
+    }
+
+    /* Quick section index */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xl);
+    }
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .chapter-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Treatment 2: Washi-stone key figure cards */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card .card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-top: var(--space-xs);
+      line-height: 1.5;
+    }
+
+    /* Section framing */
+    .editorial-section {
+      padding: var(--space-3xl) 0 var(--space-2xl);
+      border-bottom: var(--rule-linen);
+    }
+    .editorial-section:last-of-type {
+      border-bottom: none;
+    }
+    .section-header {
+      margin-bottom: var(--space-xl);
+    }
+    .section-header h2 {
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      font-weight: 600;
+    }
+    .section-header .subhead-moss {
+      margin-top: var(--space-xs);
+      font-size: 1.0625rem;
+    }
+
+    /* Section 1: Dual cultural formation */
+    .formation-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .dual-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .kiln-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .kiln-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .kiln-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .kiln-btn-secondary {
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+    }
+    .kiln-btn-secondary:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .lens-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .lens-panel h3 {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+    }
+    .lens-list {
+      margin: var(--space-md) 0 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .lens-list li {
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+    .quote-inset {
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-left: 2px solid var(--tertiary);
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+    .quote-source {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .regrets-box {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .regrets-box h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+    }
+    .regret-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule-linen);
+      align-items: baseline;
+    }
+    .regret-item:last-of-type {
+      border-bottom: none;
+    }
+    .regret-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+    .poetic-couplet {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-sumi);
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      color: var(--secondary);
+    }
+
+    /* ══ PIN CORE — Sticky Scrollytelling Section ══ */
+    .scrolly-section {
+      padding: var(--space-3xl) 0;
+      border-bottom: var(--rule-linen);
+    }
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-xl);
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      align-content: center;
+      margin: 0;
+    }
+    .steps {
+      padding: 16vh 0 24vh;
+    }
+    .step {
+      min-height: 72vh;
+      display: grid;
+      align-content: center;
+    }
+
+    .map-frame {
+      width: 100%;
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-top: var(--rule-sumi);
+      border-right: var(--rule-linen);
+      border-bottom: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+    .stage-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .stage-pill {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .stage-pill:hover {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .stage-pill.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .map-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+
+    .map-canvas-box {
+      position: relative;
+      width: 100%;
+      min-height: 380px;
+      height: clamp(360px, 50vh, 460px);
+      background: var(--background);
+      border: var(--rule-linen);
+      overflow: hidden;
+    }
+    #journey-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .map-caption-bar {
+      display: grid;
+      gap: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+    .map-caption-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .map-caption-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Timeline strip inside map frame */
+    .timeline-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-xs);
+      padding-top: var(--space-xs);
+    }
+    .timeline-tick {
+      border-top: 3px solid var(--outline-variant);
+      padding-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .timeline-tick.is-past {
+      border-top-color: var(--secondary);
+      color: var(--on-surface);
+    }
+    .timeline-tick.is-current {
+      border-top-color: var(--tertiary);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .step-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-top: var(--rule-linen);
+      border-right: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      opacity: 0.45;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      border-left-color: var(--tertiary);
+    }
+    .step-card .step-era {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 500;
+      margin-bottom: var(--space-xs);
+    }
+    .step-card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+    }
+    .step-card p {
+      font-size: 0.98rem;
+      line-height: 1.72;
+    }
+    .step-card .step-place {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Section 3: Literary works ledger */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .work-card-wrap {
+      container-type: inline-size;
+    }
+    .work-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      height: 100%;
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .work-card:hover {
+      background: var(--surface-container);
+    }
+    .work-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .work-tag {
+      display: inline-block;
+      padding: 2px var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+    .work-year {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .work-card h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .work-card p {
+      font-size: 0.96rem;
+      color: var(--on-surface);
+      line-height: 1.65;
+    }
+    .work-tension {
+      margin-top: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    @container (min-width: 440px) {
+      .work-card-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    /* Postscript comparison table */
+    .comparison-table-wrap {
+      margin-top: var(--space-2xl);
+      overflow-x: auto;
+    }
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .kiln-table th {
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+    }
+    .kiln-table td {
+      border-bottom: var(--rule-linen);
+      padding: var(--space-md);
+      vertical-align: top;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Section 4: Worldly & Anecdote Interactive Dossier */
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .vignette-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .vignette-btn {
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: grid;
+      gap: 2px;
+      transition: background-color var(--dur-short) var(--ease-out), border-left-color var(--dur-short) var(--ease-out);
+    }
+    .vignette-btn:hover {
+      background: var(--surface-container);
+    }
+    .vignette-btn.is-active {
+      background: var(--surface-container-high);
+      border-left-color: var(--tertiary);
+    }
+    .vignette-btn .v-cat {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+    .vignette-btn.is-active .v-cat {
+      color: var(--tertiary);
+    }
+    .vignette-btn .v-title {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .vignette-detail {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-top: var(--rule-sumi);
+      border-right: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .vignette-detail h3 {
+      font-size: 1.375rem;
+      font-weight: 600;
+    }
+    .vignette-insight {
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-left: 2px solid var(--secondary);
+      font-size: 0.95rem;
+    }
+    .poem-stanzas {
+      display: grid;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: 2px solid var(--tertiary);
+    }
+
+    /* Section 5: Interactive reflection quiz */
+    .quiz-grid {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-question {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-opt:disabled {
+      cursor: default;
+    }
+    .quiz-opt.is-correct {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+    .quiz-feedback {
+      font-size: 0.9375rem;
+      padding: var(--space-sm) var(--space-md);
+      border-left: 2px solid var(--secondary);
+      background: var(--background);
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-left: var(--rule-sumi-left);
+      margin-top: var(--space-lg);
+    }
+
+    /* Footer / Colophon */
+    .colophon {
+      padding-top: var(--space-2xl);
+      border-top: var(--rule-sumi);
+      margin-top: var(--space-2xl);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Reveal animation for in-flow cards */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-revealed {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 880px) {
+      .formation-layout,
+      .scrolly,
+      .dossier-grid {
+        grid-template-columns: 1fr;
+      }
+      .scrolly-graphic {
+        position: sticky;
+        top: 0;
+        height: auto;
+        padding-top: var(--space-sm);
+        z-index: 10;
+      }
+      .map-canvas-box {
+        min-height: 300px;
+        height: 320px;
+      }
+      .steps {
+        padding: var(--space-xl) 0;
+      }
+      .step {
+        min-height: 55vh;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      }
+      .masthead {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        text-orientation: mixed;
+        justify-self: start;
+      }
+      .timeline-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div>
+        <span class="kicker">高中國文〔一〕・第十一課延伸導讀</span>
+        <h1 class="masthead-title">天才夢的實底與蒼涼——張愛玲七十五年文學行旅</h1>
+        <p class="subhead-moss">從私塾吟哦與教會素描出發，走進她筆下華麗卻荒涼的人間煙火</p>
+        <p class="masthead-lede">
+          世人常以為張愛玲冷眼疏離、不食人間煙火；然而翻開她的日常與身世，她曾為五元稿費立刻去買丹琪脣膏、為一盤含冰屑的冰淇淋步行十餘里、在登月夜頂著高度近視搶購電視機。正是這份對俗世細節的熱愛，與中西衝突、亂世離散的創傷交織，鍛造出《傳奇》與〈天才夢〉無可替代的筆鋒。
+        </p>
+        <nav class="chapter-nav" aria-label="章節導覽">
+          <a class="chapter-link" href="#sec-roots">壹・雙重底色</a>
+          <a class="chapter-link" href="#sec-journey">貳・行旅紀年地圖</a>
+          <a class="chapter-link" href="#sec-works">參・著述與天才夢</a>
+          <a class="chapter-link" href="#sec-anecdotes">肆・俗世與軼聞</a>
+          <a class="chapter-link" href="#sec-quiz">伍・讀後思辨</a>
+        </nav>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">張愛玲・天才夢</div>
+    </header>
+
+    <!-- Key Figures -->
+    <section aria-label="關鍵數據總覽">
+      <div class="metrics-grid">
+        <article class="washi-card reveal-item">
+          <div class="card-label">生命跨度・上海至太平洋</div>
+          <div class="value">1920–1995</div>
+          <div class="note">九月三十日生於上海，七十五歲孤獨辭世於洛杉磯</div>
+        </article>
+        <article class="washi-card reveal-item">
+          <div class="card-label">〈我的天才夢〉徵文篇幅</div>
+          <div class="value">1,300+ 字</div>
+          <div class="note">誤將限字讀作一千五百字內，獲《西風》第十三名名譽獎</div>
+        </article>
+        <article class="washi-card reveal-item">
+          <div class="card-label">上海傳奇噴發期（1943–1944）</div>
+          <div class="value">15 篇小說</div>
+          <div class="note">含〈金鎖記〉、〈傾城之戀〉，集結《傳奇》四天售罄</div>
+        </article>
+        <article class="washi-card reveal-item">
+          <div class="card-label">《傾城之戀》改編話劇</div>
+          <div class="value">80 場爆滿</div>
+          <div class="note">張愛玲親自改編上演，見證孤島上海的文壇盛況</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 1: Dual Education & Cultural Grounding -->
+    <section class="editorial-section" id="sec-roots">
+      <div class="section-header">
+        <span class="kicker">壹・文學背景與寫作起點</span>
+        <h2>中西式教育並行：古典詩書與教會素描的雙重鍛造</h2>
+        <p class="subhead-moss">既能背誦四書五經、熟讀《紅樓夢》，也在英文學校與教會女中展現銳敏的現代感知</p>
+      </div>
+
+      <div class="formation-layout">
+        <div>
+          <div class="dual-tabs" role="tablist" aria-label="張愛玲早年教育面向">
+            <button type="button" class="kiln-btn is-selected" id="tab-classical" onclick="selectFormation('classical')">古典私塾薰陶（父系傳統）</button>
+            <button type="button" class="kiln-btn" id="tab-western" onclick="selectFormation('western')">新式西化教養（母系安排）</button>
+            <button type="button" class="kiln-btn" id="tab-fusion" onclick="selectFormation('fusion')">寫作生涯的交集與氣象</button>
+          </div>
+
+          <div class="lens-panel" id="formation-panel">
+            <!-- Populated by JS on load and click -->
+          </div>
+        </div>
+
+        <aside class="regrets-box reveal-item" aria-label="張愛玲人生四恨事">
+          <span class="kicker">《紅樓夢》是一切泉源</span>
+          <h3>張愛玲提出的人生四恨事</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">
+            十四歲時，張愛玲曾融合上海灘人物與《紅樓夢》筆調寫成章回小說《摩登紅樓夢》；移居美國後更耗費十年考訂各版本文字源流。
+          </p>
+          <div class="regret-item">
+            <span class="regret-num">恨事一</span>
+            <span>海棠無香</span>
+          </div>
+          <div class="regret-item">
+            <span class="regret-num">恨事二</span>
+            <span>鰣魚多刺</span>
+          </div>
+          <div class="regret-item">
+            <span class="regret-num">恨事三</span>
+            <span>曹雪芹《紅樓夢》殘缺不全</span>
+          </div>
+          <div class="regret-item">
+            <span class="regret-num">恨事四</span>
+            <span>高鶚妄改——死有餘辜</span>
+          </div>
+          <div class="poetic-couplet">
+            「十年一覺迷考據，贏得紅樓夢魘名。」
+            <span class="quote-source">——張愛玲《紅樓夢魘》自序</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Sticky Scrollytelling Journey Map & Timeline -->
+    <section class="scrolly-section" id="sec-journey">
+      <div class="section-header">
+        <span class="kicker">貳・作者生平與流徙路線</span>
+        <h2>從上海名門到太平洋波濤：六個生命轉折現場</h2>
+        <p class="subhead-moss">隨捲動或點選階段編號，追蹤張愛玲橫跨上海、香港、溫州、臺灣與美國的遷徙軌跡</p>
+      </div>
+
+      <div class="scrolly">
+        <figure class="scrolly-graphic">
+          <div class="map-frame">
+            <div class="map-toolbar">
+              <div class="stage-pills" role="group" aria-label="生平六階段快速切換">
+                <button type="button" class="stage-pill is-active" onclick="jumpToStage(0)">01</button>
+                <button type="button" class="stage-pill" onclick="jumpToStage(1)">02</button>
+                <button type="button" class="stage-pill" onclick="jumpToStage(2)">03</button>
+                <button type="button" class="stage-pill" onclick="jumpToStage(3)">04</button>
+                <button type="button" class="stage-pill" onclick="jumpToStage(4)">05</button>
+                <button type="button" class="stage-pill" onclick="jumpToStage(5)">06</button>
+              </div>
+              <div class="map-readout" id="map-year-readout">1920–1931</div>
+            </div>
+
+            <div class="map-canvas-box" id="map-box">
+              <svg id="journey-svg" viewBox="0 0 640 400" role="img" aria-label="張愛玲生平遷徙向量地圖"></svg>
+            </div>
+
+            <div class="map-caption-bar">
+              <div class="map-caption-title" id="map-caption-title">名門之後，文化薰陶（上海）</div>
+              <div class="map-caption-meta" id="map-caption-meta">地圖資料：Natural Earth 向量邊界（公有領域）｜目前焦點：上海</div>
+            </div>
+
+            <div class="timeline-strip" id="timeline-strip" aria-label="年代軸進度">
+              <div class="timeline-tick is-current" data-tick="0">1920 名門</div>
+              <div class="timeline-tick" data-tick="1">1932 初試</div>
+              <div class="timeline-tick" data-tick="2">1939 港大</div>
+              <div class="timeline-tick" data-tick="3">1943 傳奇</div>
+              <div class="timeline-tick" data-tick="4">1955 赴美</div>
+              <div class="timeline-tick" data-tick="5">1972 避世</div>
+            </div>
+          </div>
+        </figure>
+
+        <div class="steps" id="steps"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Literary Works & <天才夢> Context -->
+    <section class="editorial-section" id="sec-works">
+      <div class="section-header">
+        <span class="kicker">參・代表著述與〈天才夢〉本事</span>
+        <h2>在壓縮篇幅與蒼涼筆調之間：張愛玲關鍵作品譜系</h2>
+        <p class="subhead-moss">從一千三百餘字的〈我的天才夢〉，到揭露人性算計與半自傳創傷的小說世界</p>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="作品類別篩選">
+        <button type="button" class="kiln-btn is-selected" data-filter="all" onclick="filterWorks('all', this)">全部著述（6）</button>
+        <button type="button" class="kiln-btn" data-filter="essay" onclick="filterWorks('essay', this)">散文與自述（2）</button>
+        <button type="button" class="kiln-btn" data-filter="fiction" onclick="filterWorks('fiction', this)">中短篇小說（2）</button>
+        <button type="button" class="kiln-btn" data-filter="late" onclick="filterWorks('late', this)">自傳與紅學考據（2）</button>
+      </div>
+
+      <div class="works-grid" id="works-grid"></div>
+
+      <div class="comparison-table-wrap">
+        <table class="kiln-table">
+          <caption>
+            <span class="kicker" style="text-align:left; margin-bottom: var(--space-xs);">《西風》徵文附記考辨</span>
+          </caption>
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>〈我的天才夢〉原刊脈絡</th>
+              <th>《張看》改名與附記補述</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>篇名與得獎</strong></td>
+              <td>原名〈我的天才夢〉，投寄上海《西風》雜誌徵文，獲第十三名名譽獎。</td>
+              <td>一九七○年代收入散文集《張看》時改名〈天才夢〉，並特作附記說明當年原委。</td>
+            </tr>
+            <tr>
+              <td><strong>字數壓縮緣由</strong></td>
+              <td>張愛玲自述為符合徵文字數規定而「極力壓縮」，寫成一千三百多字（有一說為誤將規定看成一千五百字內）。</td>
+              <td>附記直言第一名篇幅「長好幾倍」，提及此事並非斤斤較量，而是因為字數壓縮影響了該文的「內容與可信性」，不得不提一聲。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Everyday Worldliness & Literary Anecdotes -->
+    <section class="editorial-section" id="sec-anecdotes">
+      <div class="section-header">
+        <span class="kicker">肆・俗世微光與文壇軼聞</span>
+        <h2>拆解「不食人間煙火」的刻板印象：六則生命切片</h2>
+        <p class="subhead-moss">點選左側檔案條目，對照她世俗可愛的生活嗜好與早年銳利的交遊軼事</p>
+      </div>
+
+      <div class="dossier-grid">
+        <div class="vignette-list" id="vignette-list" role="tablist" aria-label="人物軼聞檔案"></div>
+        <article class="vignette-detail" id="vignette-detail" role="tabpanel" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- Section 5: Reflective Comprehension Check -->
+    <section class="editorial-section" id="sec-quiz">
+      <div class="section-header">
+        <span class="kicker">伍・文本檢視與思辨</span>
+        <h2>〈天才夢〉延伸閱讀自我檢測</h2>
+        <p class="subhead-moss">四道情境題，檢視你對張愛玲生平轉折、版本背景與人物性格的掌握</p>
+      </div>
+
+      <div class="quiz-grid" id="quiz-grid"></div>
+
+      <div class="quiz-summary-bar">
+        <div id="quiz-score-text">尚未開始作答——請點選任一選項即時檢視解析。</div>
+        <button type="button" class="kiln-btn kiln-btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">重設作答紀錄</button>
+      </div>
+    </section>
+
+    <!-- Colophon -->
+    <footer class="colophon">
+      <div class="kicker" style="margin-bottom:0;">資料來源與編目說明</div>
+      <p>
+        本頁面所有生平史實、數據、作品提要與引文，均整理自高中國文〔一〕第十一課〈天才夢〉延伸講義教材（含課前〈熱愛俗世的張愛玲〉、課中文學與寫作背景、作者生平、作品補充與作者軼聞）。
+      </p>
+      <p>
+        講義參考文獻：張子靜、季季《我的姊姊張愛玲》；張愛玲《對照記──看老照相簿》；宋以朗主編《張愛玲私語錄》；馮祖貽《百年家族──張愛玲》；邵迎建《張愛玲的傳奇文學與流言人生》。世界地理邊界資料來源：Natural Earth（公有領域）。
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // 1. Formation tabs data (backticks for all strings)
+    const FORMATION_DATA = {
+      classical: {
+        title: `父親私塾教育：深厚的古典文學地基`,
+        intro: `童年時的張愛玲在父親張志沂安排的私塾教育下，接受過四書五經、詩文曲賦等舊式文化教養。這段嚴格而浸潤式的古典訓練，奠定了她日後行文的節奏與典雅底氣。`,
+        points: [
+          `熟習四書五經與傳統詩文曲賦，養成敏銳的文字語感與古典意象庫。`,
+          `十四歲時便能融合上海灘人物與《紅樓夢》筆調，寫成中西合併的章回小說《摩登紅樓夢》。`,
+          `將《紅樓夢》視為「一切的泉源」，晚年更投入長達十年的版本考訂工作。`
+        ],
+        quote: `「我父親一輩子繞室吟哦，背誦如流，滔滔不絕一氣到底……」`,
+        source: `——張愛玲《對照記》`
+      },
+      western: {
+        title: `母親新式安排：從「張煐」到「愛玲」的西化之路`,
+        intro: `母親黃素瓊（黃逸梵）極為重視張愛玲的教育，讓她學習英文、繪畫與鋼琴，並將她由私塾轉入美式小學就讀六年級，開啟她接觸現代西方文化與自由創作的契機。`,
+        points: [
+          `小學入學時，母親依英文名「Eileen」譯音，將舊名「張煐」改為日後名留文學史冊的「張愛玲」。`,
+          `十二歲至十八歲就讀學費極高昂的上海教會學校──聖瑪利亞女中，文藝才華在此嶄露頭角。`,
+          `國文老師汪宏聲發覺她的文學天分並當眾誇獎；她上課不聽講、專替老師畫素描，老師也不計較，因她成績總拿 A 或甲。`,
+          `初二（1932）首次於校刊《鳳藻》發表短篇小說〈不幸的她〉與英文作品〈老鼠派對〉，翌年發表散文〈遲暮〉，已顯現蒼涼基調與醒目的顏色譬喻。`
+        ],
+        quote: `「初次在《鳳藻》發表的作品尚稚嫩，卻已顯現張愛玲蒼涼的寫作基調、對顏色描寫及譬喻使用的醒目。」`,
+        source: `——第十一課〈作者介紹〉`
+      },
+      fusion: {
+        title: `兼容並蓄的平衡點：中西交集中的獨特文風`,
+        intro: `既有中國古典的長期薰陶，又加上新式教育過程中的銳意上進，使張愛玲在往後的寫作生涯中，從不被單一傳統所困，反而能冷靜穿梭於新舊世界之間。`,
+        points: [
+          `在中學時代即同時以中文與英文書寫創作，培養出雙語視角下的精準修辭。`,
+          `善於捕捉新舊時代交替、租界摩登生活與傳統大家庭衰敗之間的幽微張力。`,
+          `在往後寫作生涯中展現兼容並蓄的氣象，確切而敏銳地抓住中西雙方的平衡與交集。`
+        ],
+        quote: `「既有中國古典的薰陶，又加上新式教育過程中的銳意上進，常能展現一種兼容並蓄的氣象。」`,
+        source: `——第十一課〈寫作背景〉`
+      }
+    };
+
+    function selectFormation(key) {
+      const data = FORMATION_DATA[key];
+      if (!data) return;
+      const tabs = {
+        classical: document.getElementById('tab-classical'),
+        western: document.getElementById('tab-western'),
+        fusion: document.getElementById('tab-fusion')
+      };
+      Object.keys(tabs).forEach(function(k) {
+        if (tabs[k]) {
+          tabs[k].classList.toggle('is-selected', k === key);
+        }
+      });
+      const panel = document.getElementById('formation-panel');
+      if (!panel) return;
+      const listHtml = data.points.map(function(pt) {
+        return `<li>${pt}</li>`;
+      }).join('');
+      panel.innerHTML = `
+        <h3>${data.title}</h3>
+        <p>${data.intro}</p>
+        <ul class="lens-list">${listHtml}</ul>
+        <blockquote class="quote-inset" style="margin-inline:0;">
+          ${data.quote}
+          <span class="quote-source">${data.source}</span>
+        </blockquote>
+      `;
+    }
+
+    // 2. Scrollytelling 6 stages & D3 Vector Map
+    const JOURNEY_STEPS = [
+      {
+        era: `第一階段｜1920–1931`,
+        title: `名門之後，家庭裂縫與雙重起點`,
+        city: `上海`,
+        coords: [121.47, 31.23],
+        focusLonLat: [120, 31],
+        scaleFactor: 1.85,
+        body: `1920 年 9 月 30 日生於上海。外曾祖父李鴻章為清末重臣，祖父張佩綸進士出身。父親張志沂染有鴉片、賭博等遺少惡習；母親黃素瓊（黃逸梵）在張愛玲五歲時與姑姑張茂淵赴歐留學四年，九歲返國嘗試修補婚姻未果，兩年後協議離婚，成為民國史上爭取離婚成功的女性第一人。`,
+        place: `座標：上海（出生、私塾啟蒙與美式小學轉折）`
+      },
+      {
+        era: `第二階段｜1932–1938`,
+        title: `女中初試啼聲與隆冬夜逃的創傷場景`,
+        city: `上海（聖瑪利亞女中・法租界）`,
+        coords: [121.43, 31.22],
+        focusLonLat: [120, 31],
+        scaleFactor: 2.1,
+        body: `就讀上海聖瑪利亞女中期間（12–18 歲），於校刊《鳳藻》發表創作。畢業後因父女為英國留學之事齟齬，適逢淞滬會戰爆發，張愛玲赴法租界與母親同住兩週；返家後與繼母口角，遭父親痛打並軟禁半年，罹患嚴重痢疾。臨近陰曆年關的隆冬夜晚，她趁看守交接逃出大門投奔母親與姑姑，這段創傷在日後創作中不斷迴旋。`,
+        place: `座標：上海蘇州河畔至法租界（逃離父權家庭的轉折夜）`
+      },
+      {
+        era: `第三階段｜1939–1942`,
+        title: `留學香港大學，戰火中見證人情劫毀`,
+        city: `香港`,
+        coords: [114.17, 22.32],
+        focusLonLat: [117, 25],
+        scaleFactor: 2.0,
+        body: `張愛玲考取英國留學遠東區第一名，卻因 1939 年歐戰爆發改赴香港大學就讀。在港大結交一生好友炎櫻，兩人同樣對文學與繪畫感覺敏銳。1941 年太平洋戰爭爆發、香港淪陷，距畢業僅剩半年被迫停課。她只得在醫院擔任看護，在滿目瘡痍中目睹砲彈無情，對城市文明與人情的瞬息劫毀產生刻骨領悟。`,
+        place: `座標：香港（港大求學、結識炎櫻與戰地醫院看護）`
+      },
+      {
+        era: `第四階段｜1942–1949`,
+        title: `上海文壇傳奇與溫州尋夫的亂世婚戀`,
+        city: `上海 ⇄ 溫州`,
+        coords: [120.70, 28.00],
+        focusLonLat: [120, 29],
+        scaleFactor: 2.1,
+        body: `1942 年返滬並自聖約翰大學輟學，決意鬻文為生。1943 年以香港經驗寫成〈第一爐香〉等作，兩年間發表十五篇小說；1944 年《傳奇》四天售罄、《流言》熱銷再版，《傾城之戀》話劇連演八十場爆滿。同期她與胡蘭成以婚約定結，然胡蘭成先後另戀周訓德、逃亡溫州時與范秀美同居。張愛玲赴溫州尋夫返滬，躑躅一年半後寄出分手信並附三十萬巨款接濟，晚年於《小團圓》猶深刻重寫這段難堪。`,
+        place: `座標：上海與浙江溫州（文名鼎盛期與婚姻終結）`
+      },
+      {
+        era: `第五階段｜1952–1971`,
+        title: `由港赴美、重訪臺灣與柏克萊歲月`,
+        city: `香港 → 紐約 → 臺北・花蓮 → 柏克萊`,
+        coords: [-122.27, 37.87],
+        focusLonLat: [-165, 32],
+        scaleFactor: 0.95,
+        body: `1952 年隻身離境赴港，1955 年定居美國，翌年與作家賴雅在紐約結婚。1961 年夏志清《中國現代小說史》給予極高評價，她同年為劇本工作赴港並順道訪臺一週，會晤白先勇、王文興等作家並寫下《重訪邊城》。1967 年賴雅去世、《北地胭脂》英文版評論不佳，她轉入加州大學柏克萊分校中國研究中心任研究員至 1971 年。`,
+        place: `座標：跨太平洋航線（紐約、臺北、花蓮、加州柏克萊）`
+      },
+      {
+        era: `第六階段｜1972–1995`,
+        title: `洛杉磯避世獨居，骨灰撒向太平洋`,
+        city: `洛杉磯 → 太平洋`,
+        coords: [-118.24, 34.05],
+        focusLonLat: [-145, 33],
+        scaleFactor: 1.25,
+        body: `1972 年臺港掀起「張愛玲熱」，皇冠出版社重印舊作使她生活無虞，遂遷往洛杉磯獨居。1977 年出版二十五萬字《紅樓夢魘》，翌年刊行《色，戒》等作。1983 年底至 1988 年為躲避跳蚤與人群而居無定所、頻換汽車旅館近五年，直到診出皮膚敏感才回復定居。1995 年九月初孤獨辭世於租處，依遺願不開追悼會、不立碑，生日前夕骨灰由友人撒入太平洋。`,
+        place: `座標：洛杉磯與太平洋（最後的隱居與歸宿）`
+      }
+    ];
+
+    // Key waypoints along the migration route for plotting on map
+    const ROUTE_NODES = [
+      { id: 'shanghai', name: '上海', coords: [121.47, 31.23], stageMin: 0 },
+      { id: 'hongkong', name: '香港', coords: [114.17, 22.32], stageMin: 2 },
+      { id: 'wenzhou', name: '溫州', coords: [120.70, 28.00], stageMin: 3 },
+      { id: 'taiwan', name: '臺灣', coords: [121.56, 24.50], stageMin: 4 },
+      { id: 'newyork', name: '紐約', coords: [-74.01, 40.71], stageMin: 4 },
+      { id: 'berkeley', name: '柏克萊', coords: [-122.27, 37.87], stageMin: 4 },
+      { id: 'la', name: '洛杉磯', coords: [-118.24, 34.05], stageMin: 5 }
+    ];
+
+    // Route segments activated per stage
+    const ROUTE_SEGMENTS = [
+      { from: [121.47, 31.23], to: [121.43, 31.22], stage: 1 },
+      { from: [121.47, 31.23], to: [114.17, 22.32], stage: 2 },
+      { from: [114.17, 22.32], to: [121.47, 31.23], stage: 3 },
+      { from: [121.47, 31.23], to: [120.70, 28.00], stage: 3 },
+      { from: [114.17, 22.32], to: [-74.01, 40.71], stage: 4 },
+      { from: [114.17, 22.32], to: [121.56, 24.50], stage: 4 },
+      { from: [-74.01, 40.71], to: [-122.27, 37.87], stage: 4 },
+      { from: [-122.27, 37.87], to: [-118.24, 34.05], stage: 5 }
+    ];
+
+    let mapGeoFeatures = null;
+    let currentStage = 0;
+    let mapSvg = null;
+    let mapProjection = null;
+    let mapPath = null;
+    let landGroup = null;
+    let routeGroup = null;
+    let nodeGroup = null;
+
+    function buildGraphic() {
+      const svgEl = document.getElementById('journey-svg');
+      if (!svgEl || !window.d3) return;
+      mapSvg = d3.select(svgEl);
+      mapSvg.selectAll('*').remove();
+
+      // Pacific-centered Natural Earth projection so East Asia, Pacific, and North America connect cleanly
+      mapProjection = d3.geoNaturalEarth1()
+        .rotate([-165, 0])
+        .scale(190)
+        .translate([320, 220]);
+      mapPath = d3.geoPath(mapProjection);
+
+      // Subtle graticule for cartographic grounding
+      mapSvg.append('path')
+        .datum(d3.geoGraticule10())
+        .attr('class', 'map-graticule')
+        .attr('d', mapPath)
+        .attr('fill', 'none')
+        .attr('stroke', 'var(--outline-variant)')
+        .attr('stroke-width', 0.6)
+        .attr('stroke-dasharray', '2 3');
+
+      landGroup = mapSvg.append('g').attr('class', 'land-layer');
+      routeGroup = mapSvg.append('g').attr('class', 'route-layer');
+      nodeGroup = mapSvg.append('g').attr('class', 'node-layer');
+
+      // Immediate synchronous placeholder coastline hints before TopoJSON loads
+      if (!mapGeoFeatures) {
+        drawRouteAndNodes(0);
+      }
+
+      // Fetch Natural Earth 50m countries TopoJSON
+      fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json')
+        .then(function(resp) {
+          if (!resp.ok) throw new Error('Map fetch failed');
+          return resp.json();
+        })
+        .then(function(topo) {
+          if (!window.topojson) return;
+          const countries = window.topojson.feature(topo, topo.objects.countries);
+          mapGeoFeatures = countries.features;
+          renderWorldPolygons();
+          renderGraphic(currentStage);
+        })
+        .catch(function() {
+          // Graceful fallback: nodes and great-circle arcs still render cleanly on graticule
+          drawRouteAndNodes(currentStage);
+        });
+    }
+
+    function renderWorldPolygons() {
+      if (!landGroup || !mapGeoFeatures || !mapPath) return;
+      const paths = landGroup.selectAll('path.country-poly')
+        .data(mapGeoFeatures, function(d) { return d.id || d.properties.name; });
+
+      paths.enter()
+        .append('path')
+        .attr('class', 'country-poly')
+        .attr('fill', 'var(--surface-container)')
+        .attr('stroke', 'var(--outline-variant)')
+        .attr('stroke-width', 0.55)
+        .merge(paths)
+        .attr('d', mapPath);
+    }
+
+    function drawRouteAndNodes(stageIdx) {
+      if (!routeGroup || !nodeGroup || !mapProjection || !mapPath) return;
+
+      // Active segments up to stageIdx
+      const activeSegs = ROUTE_SEGMENTS.filter(function(seg) {
+        return seg.stage <= stageIdx;
+      });
+
+      const lines = routeGroup.selectAll('path.route-arc')
+        .data(activeSegs);
+
+      lines.exit().remove();
+      lines.enter()
+        .append('path')
+        .attr('class', 'route-arc')
+        .merge(lines)
+        .attr('d', function(d) {
+          return mapPath({ type: 'LineString', coordinates: [d.from, d.to] });
+        })
+        .attr('fill', 'none')
+        .attr('stroke', function(d) {
+          return d.stage === stageIdx ? 'var(--tertiary)' : 'var(--secondary)';
+        })
+        .attr('stroke-width', function(d) {
+          return d.stage === stageIdx ? 2.2 : 1.4;
+        })
+        .attr('stroke-dasharray', function(d) {
+          return d.stage === stageIdx ? 'none' : '4 3';
+        });
+
+      // Visible cities up to stageIdx
+      const visibleNodes = ROUTE_NODES.filter(function(n) {
+        return n.stageMin <= stageIdx;
+      });
+
+      const groups = nodeGroup.selectAll('g.city-node')
+        .data(visibleNodes, function(d) { return d.id; });
+
+      groups.exit().remove();
+
+      const entered = groups.enter()
+        .append('g')
+        .attr('class', 'city-node');
+
+      entered.append('circle').attr('class', 'city-ring');
+      entered.append('circle').attr('class', 'city-dot');
+      entered.append('text').attr('class', 'city-label');
+
+      const merged = entered.merge(groups);
+
+      merged.attr('transform', function(d) {
+        const pt = mapProjection(d.coords);
+        return pt ? `translate(${pt[0]}, ${pt[1]})` : 'translate(-999,-999)';
+      });
+
+      const currentCity = JOURNEY_STEPS[stageIdx].city;
+
+      merged.select('circle.city-ring')
+        .attr('r', function(d) {
+          return currentCity.indexOf(d.name) !== -1 ? 10 : 0;
+        })
+        .attr('fill', 'none')
+        .attr('stroke', 'var(--tertiary)')
+        .attr('stroke-width', 1.3);
+
+      merged.select('circle.city-dot')
+        .attr('r', function(d) {
+          return currentCity.indexOf(d.name) !== -1 ? 4.5 : 3.2;
+        })
+        .attr('fill', function(d) {
+          return currentCity.indexOf(d.name) !== -1 ? 'var(--tertiary)' : 'var(--secondary)';
+        })
+        .attr('stroke', 'var(--background)')
+        .attr('stroke-width', 1.2);
+
+      merged.select('text.city-label')
+        .text(function(d) { return d.name; })
+        .attr('x', 8)
+        .attr('y', 4)
+        .attr('font-family', 'var(--font-label)')
+        .attr('font-size', '11px')
+        .attr('font-weight', function(d) {
+          return currentCity.indexOf(d.name) !== -1 ? '600' : '500';
+        })
+        .attr('fill', function(d) {
+          return currentCity.indexOf(d.name) !== -1 ? 'var(--tertiary)' : 'var(--on-surface)';
+        });
+    }
+
+    function renderGraphic(i) {
+      currentStage = i;
+      const step = JOURNEY_STEPS[i];
+      if (!step) return;
+
+      // Update projection framing smoothly based on stage scope
+      if (mapSvg && mapProjection && mapPath) {
+        const baseScale = i <= 3 ? 420 : (i === 4 ? 175 : 225);
+        const centerPoint = i <= 3 ? [118, 27] : (i === 4 ? [-165, 34] : [-145, 34]);
+        mapProjection
+          .rotate([-165, 0])
+          .scale(baseScale);
+
+        const projectedCenter = mapProjection(centerPoint);
+        if (projectedCenter) {
+          const curTrans = mapProjection.translate();
+          mapProjection.translate([
+            curTrans[0] + (320 - projectedCenter[0]),
+            curTrans[1] + (205 - projectedCenter[1])
+          ]);
+        }
+
+        mapSvg.select('path.map-graticule').attr('d', mapPath);
+        if (mapGeoFeatures) {
+          renderWorldPolygons();
+        }
+        drawRouteAndNodes(i);
+      }
+
+      // Update readouts, pills, and timeline strip
+      const yearEl = document.getElementById('map-year-readout');
+      const titleEl = document.getElementById('map-caption-title');
+      const metaEl = document.getElementById('map-caption-meta');
+      if (yearEl) yearEl.textContent = step.era.replace(/^第.+階段｜/, '');
+      if (titleEl) titleEl.textContent = `${step.title}（${step.city}）`;
+      if (metaEl) metaEl.textContent = `地圖資料：Natural Earth 向量邊界（公有領域）｜目前焦點：${step.city}`;
+
+      document.querySelectorAll('.stage-pill').forEach(function(btn, idx) {
+        btn.classList.toggle('is-active', idx === i);
+      });
+
+      document.querySelectorAll('.timeline-tick').forEach(function(tick, idx) {
+        tick.classList.remove('is-past', 'is-current');
+        if (idx < i) tick.classList.add('is-past');
+        if (idx === i) tick.classList.add('is-current');
+      });
+    }
+
+    function jumpToStage(idx) {
+      const target = document.querySelector(`.scrolly .step[data-step="${idx}"]`);
+      activateStep(idx);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // Build steps and initialize Scrollytelling ENGINE
+    const stepsContainer = document.getElementById('steps');
+    if (stepsContainer) {
+      JOURNEY_STEPS.forEach(function(s, idx) {
+        stepsContainer.insertAdjacentHTML('beforeend', `
+          <div class="step" data-step="${idx}">
+            <article class="step-card">
+              <div class="step-era">${s.era}</div>
+              <h3>${s.title}</h3>
+              <p>${s.body}</p>
+              <div class="step-place">${s.place}</div>
+            </article>
+          </div>
+        `);
+      });
+    }
+
+    function activateStep(idx) {
+      const nodes = document.querySelectorAll('.scrolly .step');
+      nodes.forEach(function(n) { n.classList.remove('is-active'); });
+      if (nodes[idx]) nodes[idx].classList.add('is-active');
+      renderGraphic(idx);
+    }
+
+    // 3. Literary Works Ledger
+    const WORKS_DATA = [
+      {
+        category: `essay`,
+        catLabel: `散文與自述`,
+        year: `1940 / 1970s`,
+        title: `〈天才夢〉（原名〈我的天才夢〉）`,
+        summary: `原為投稿上海《西風》雜誌徵文獎而作，獲第十三名名譽獎。因張愛玲極力壓縮字數於一千三百多字內，後來收入《張看》改名〈天才夢〉並附記提醒讀者字數限制對內容可信性的影響。`,
+        tension: `核心張力：早慧的藝術才情 vs. 現實生活的笨拙與壓縮篇幅的無奈`
+      },
+      {
+        category: `fiction`,
+        catLabel: `中短篇小說`,
+        year: `1943`,
+        title: `《傾城之戀》`,
+        summary: `敘述離婚女子白流蘇與富家子弟范柳原在情場交往中的心機與算計，最終香港戰爭爆發、城市傾覆，反而促成了兩人的婚姻。作者曾親自改編為話劇，連演八十場爆滿。`,
+        tension: `核心張力：表象看來圓滿的婚姻結局 vs. 人生不由自主的無奈與蒼涼`
+      },
+      {
+        category: `fiction`,
+        catLabel: `中短篇小說`,
+        year: `1944`,
+        title: `《紅玫瑰與白玫瑰》`,
+        summary: `以「紅玫瑰」象徵熱烈的情人、「白玫瑰」象徵聖潔的妻子，刻畫男主角佟振保在兩者間的掙扎猶豫，犀利揭示世人顧忌社會觀感而不敢追求真實愛欲的愛情婚姻觀。`,
+        tension: `核心張力：世俗道德體面 vs. 得不到的永遠最美之慾望困境`
+      },
+      {
+        category: `essay`,
+        catLabel: `散文與自述`,
+        year: `1944`,
+        title: `《流言》`,
+        summary: `收集張愛玲在上海時期噴薄而出的散文，包含自述生平、書寫父母、家庭裂痕與個人成長歷程（亦收錄〈童言無忌〉等對物質與金錢直率坦誠的篇章），出版一個月內即再版、三版。`,
+        tension: `核心張力：冷峻洞悉世事的筆鋒 vs. 坦率享受俗世物質的真誠`
+      },
+      {
+        category: `late`,
+        catLabel: `自傳與紅學考據`,
+        year: `晚年出版`,
+        title: `《小團圓》`,
+        summary: `以半自傳方式呈現的長篇小說，書中人物繁雜，可與《對照記》及其他著作中的人物相對應；閱讀時宜與《易經》、《雷峰塔》並讀。透過「盛九莉」這角色的代入，鉅細靡遺書寫與胡蘭成婚姻帶來的難堪。`,
+        tension: `核心張力：半生家族與婚戀創傷的赤裸直視 vs. 「大團圓」反諷之名`
+      },
+      {
+        category: `late`,
+        catLabel: `自傳與紅學考據`,
+        year: `1977`,
+        title: `《紅樓夢魘》`,
+        summary: `移居美國後費時十年完成、達二十五萬字的《紅樓夢》研究專著。她系統比較《紅樓夢》各版本的文字變遷，考證其歷史源流，並在自序中感嘆「十年一覺迷考據，贏得紅樓夢魘名」。`,
+        tension: `核心張力：對古典名著殘缺與妄改的執迷 vs. 繁瑣奇特的學術考訂`
+      }
+    ];
+
+    function filterWorks(cat, btnEl) {
+      document.querySelectorAll('.filter-row .kiln-btn').forEach(function(b) {
+        b.classList.remove('is-selected');
+      });
+      if (btnEl) btnEl.classList.add('is-selected');
+
+      const grid = document.getElementById('works-grid');
+      if (!grid) return;
+
+      const filtered = cat === 'all'
+        ? WORKS_DATA
+        : WORKS_DATA.filter(function(w) { return w.category === cat; });
+
+      grid.innerHTML = filtered.map(function(w) {
+        return `
+          <div class="work-card-wrap">
+            <article class="work-card">
+              <div class="work-meta-row">
+                <span class="work-tag">${w.catLabel}</span>
+                <span class="work-year">${w.year}</span>
+              </div>
+              <h3>${w.title}</h3>
+              <p>${w.summary}</p>
+              <div class="work-tension">${w.tension}</div>
+            </article>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 4. Worldly Vignettes & Literary Anecdotes
+    const VIGNETTES = [
+      {
+        cat: `俗世張愛玲・物質直率`,
+        title: `五塊錢稿費與小號丹琪脣膏`,
+        body: `中學時代，張愛玲生平第一次賺錢，是畫了一張漫畫投到英文《大美晚報》上，報館給了她五塊錢。她沒有把鈔票留作紀念，而是立刻去買了一支小號的「丹琪脣膏」。`,
+        quote: `「我母親怪我不把那張鈔票留著做個紀念，可是我不像她那麼富於情感。對於我，錢就是錢，可以買到各種我所要的東西。」`,
+        source: `——節錄自《流言・童言無忌》`,
+        insight: `這段自白打破了文人雅士常自詡清高的姿態：對張愛玲而言，文字與繪畫換來的金錢，代表獨立支配物質享受的具體自由。`
+      },
+      {
+        cat: `俗世張愛玲・戰火滋味`,
+        title: `淪陷香港步行十里尋冰淇淋`,
+        body: `1941 年香港陷落之後，物資匱乏，張愛玲與同伴滿街尋找冰淇淋與嘴脣膏。撞進每一家吃食店詢問後，僅有一家答應隔天下午或許有。第二天她們竟步行十來里路去踐約。`,
+        quote: `「吃到一盤昂貴的冰淇淋，裡面吱格吱格全是冰屑子。」`,
+        source: `——節錄自《燼餘錄》`,
+        insight: `在砲火與荒亂剛歇的城市裡，她依然執著於一盤「吱格吱格全是冰屑子」的冰淇淋——生活感與儀式感，正是她在亂世中安頓自我的方式。`
+      },
+      {
+        cat: `俗世張愛玲・時事奇遇`,
+        title: `1969 年登月夜抱電視找公車站`,
+        body: `1969 年太空人登陸月球當天，同在柏克萊中國研究中心工作的陳世驤夫妻開車經過城西大街，看見張愛玲提著大紙盒站在路邊，仰頭瞇眼張望電線桿上的招貼。一問之下才知她近視厲害，竟把電線桿當成了公共汽車站牌；而紙盒裡裝的，是她為了看當晚登月實況轉播特別出門搶購的電視機。`,
+        quote: `「可見張愛玲對世界大事還是挺感興趣的，我們大家本來以為她完全不食人間煙火呢！」`,
+        source: `——陳世驤日後追憶`,
+        insight: `晚年即使過著深居簡出的研究生活，她仍對人類登陸月球的歷史時刻保持強烈好奇，展現可愛而煙火氣十足的一面。`
+      },
+      {
+        cat: `作者軼聞・中學風波`,
+        title: `《國光》兩首打油詩惹火老師`,
+        body: `高中時期，張愛玲曾於社團刊物《國光》匿名發表兩首嘲諷老師的打油詩，描寫老師的黃眼鏡、藍長袍與堂上打瞌睡的神態。結果對號入座的老師大為惱火，上告美國校長並定下三項處分方案：一、由指導老師汪宏聲和編者道歉；二、《國光》停刊；三、不准張愛玲畢業。幸好最後那位老師氣消，風波才不了了之。`,
+        poems: [
+          `其一：「橙黃眼鏡翠藍袍，步步擺來步步搖；師母裁來衣料省，領頭只有一寸高。」`,
+          `其二：「夫子善催眠，噓噓莫鬧喧；籠袖當堂坐，白眼望青天。」`
+        ],
+        insight: `年少時的張愛玲已展現極為犀利的白描觀察力與幽默諷刺感，連衣領高度與神態動作都能入詩成畫。`
+      },
+      {
+        cat: `作者軼聞・亂世情緣`,
+        title: `《封鎖》牽線與門縫裡的字條`,
+        body: `胡蘭成在南京閒居時，偶爾翻閱蘇青寄來的《天地》月刊，在午後藤椅上讀到小說〈封鎖〉，驚覺筆力非凡、坐直身子反覆咀嚼。向蘇青追問來歷只得到「是女子」與「不見外人」的答覆；他仍要來住址登門拜訪，果然閉門不見，只好從門縫塞進聯絡字條。隔天張愛玲竟親自打電話邀他前來，兩人首次見面一談便是五小時。`,
+        quote: `「僅讀了開頭幾段，他便驚覺筆力非凡，不禁坐直身子，一口氣讀完，甚至反覆再三咀嚼。」`,
+        source: `——依胡蘭成《今生今世》回憶整理`,
+        insight: `這段起於「文字相知」的傳奇相會，最終卻因亂世流離與感情背叛而以蒼涼分手收場，成了張愛玲後半生難以釋懷的記憶。`
+      },
+      {
+        cat: `作者軼聞・海島行腳`,
+        title: `1941 與 1961 兩度臺灣交會`,
+        body: `1941 年港大停課返滬時，張愛玲搭船途經臺灣，驚豔於浮在海上的秀麗青綠山水。二十年後（1961），她受邀訪臺一週，先後以英文、中文寫成《重訪邊城》，中文版更加入許多對花蓮鄉下人類學式的細緻描寫。然而身為李鴻章的外曾孫女，踏上這座曾由外曾祖父代表清廷割讓的海島，初履時滿耳國語鄉音曾讓她恍惚以為還鄉，離開臺北後面對南島語族與日本留下的文化痕跡，終究醒覺自己只是觀光客。`,
+        quote: `「秀麗的山，浮在海上，像中國的青綠山水畫裡的，那樣的山，想不到，真的有！」`,
+        source: `——1941 年途經臺灣印象・見〈與臺灣的接觸〉`,
+        insight: `兩次交會橫跨二十年，既折射出張愛玲對山水風物的敏感，也映照她獨有的「身世錯置感」與跨文化視野。`
+      }
+    ];
+
+    function selectVignette(idx) {
+      const v = VIGNETTES[idx];
+      if (!v) return;
+      document.querySelectorAll('.vignette-btn').forEach(function(btn, bIdx) {
+        btn.classList.toggle('is-active', bIdx === idx);
+      });
+      const detail = document.getElementById('vignette-detail');
+      if (!detail) return;
+
+      let extraHtml = '';
+      if (v.quote) {
+        extraHtml = `
+          <blockquote class="quote-inset" style="margin:0;">
+            ${v.quote}
+            <span class="quote-source">${v.source}</span>
+          </blockquote>
+        `;
+      } else if (v.poems) {
+        extraHtml = `
+          <div class="poem-stanzas">
+            ${v.poems.map(function(p) { return `<div>${p}</div>`; }).join('')}
+          </div>
+        `;
+      }
+
+      detail.innerHTML = `
+        <span class="kicker" style="margin-bottom:0;">${v.cat}</span>
+        <h3>${v.title}</h3>
+        <p>${v.body}</p>
+        ${extraHtml}
+        <div class="vignette-insight">
+          <strong>解讀關鍵：</strong>${v.insight}
+        </div>
+      `;
+    }
+
+    function initVignettes() {
+      const list = document.getElementById('vignette-list');
+      if (!list) return;
+      list.innerHTML = VIGNETTES.map(function(v, idx) {
+        return `
+          <button type="button" class="vignette-btn ${idx === 0 ? 'is-active' : ''}" onclick="selectVignette(${idx})">
+            <span class="v-cat">${v.cat}</span>
+            <span class="v-title">${v.title}</span>
+          </button>
+        `;
+      }).join('');
+      selectVignette(0);
+    }
+
+    // 5. Quiz interaction (inline feedback, no alert/confirm)
+    const QUIZ_DATA = [
+      {
+        q: `1. 張愛玲在《張看》附記中特別提到〈我的天才夢〉字數極力壓縮，主要是為了說明什麼？`,
+        options: [
+          `炫耀自己能在短篇幅內擊敗第一名`,
+          `因徵文字數限制（僅寫一千三百多字），影響了文章的內容與可信性`,
+          `抗議《西風》雜誌評審標準不公`,
+          `說明此文原本是從長篇小說中剪裁出來的`
+        ],
+        correctIdx: 1,
+        explanation: `正解為選項二。張愛玲在附記中說明，她當年極力壓縮在徵文限定的字數內（第一名則長了好幾倍），提及此事並非幾十年後還在斤斤較量，而是因為「影響這篇東西的內容與可信性，不得不提一聲」。`
+      },
+      {
+        q: `2. 下列哪一項最能印證陳世驤所說「我們大家本來以為她完全不食人間煙火呢！」的反差？`,
+        options: [
+          `十四歲寫成章回小說《摩登紅樓夢》`,
+          `在洛杉磯頻繁更換汽車旅館長達五年`,
+          `1969 年登陸月球當天，高度近視的她搶購電視機並在街邊把電線桿誤認為公車站牌`,
+          `在聖瑪利亞女中上課時替國文老師汪宏聲畫素描`
+        ],
+        correctIdx: 2,
+        explanation: `正解為選項三。陳世驤夫妻在柏克萊城西大街偶遇抱著電視機紙盒的張愛玲，得知她為看登陸月球實況轉播特地出門買電視，因而感嘆她其實對世界大事挺感興趣、並非不食人間煙火。`
+      },
+      {
+        q: `3. 關於張愛玲「人生恨事」與紅學研究，下列敘述何者符合講義內容？`,
+        options: [
+          `她認為高鶚續寫《紅樓夢》雖有瑕疵，但總算彌補了殘缺之憾`,
+          `她提出的人生恨事包含：海棠無香、鰣魚多刺、紅樓殘缺、高鶚妄改`,
+          `她在上海聖瑪利亞女中時期便完成二十五萬字的《紅樓夢魘》`,
+          `她只研讀《紅樓夢》程乙本，不看其他版本的文字變遷`
+        ],
+        correctIdx: 1,
+        explanation: `正解為選項二。張愛玲極度厭惡高鶚妄改（斥為「死有餘辜」），認為《紅樓夢》是一切泉源；《紅樓夢魘》則是她移居美國後費時十年考證各版本源流的作品，於 1977 年發表。`
+      },
+      {
+        q: `4. 1961 年張愛玲訪臺一週並寫成《重訪邊城》，為何她在旅程中產生「身世錯置之感」？`,
+        options: [
+          `因為臺灣氣候炎熱，與上海冬日大不相同`,
+          `因為報章媒體拒絕報導她來臺的消息`,
+          `身為曾代表清廷將臺灣割與日本的李鴻章外曾孫女，踏上此島初聽鄉音恍惚還鄉，離北後見到南島與日本文化痕跡才醒覺自己只是觀光客`,
+          `因為她在花蓮找不到熟悉的上海本幫菜館`
+        ],
+        correctIdx: 2,
+        explanation: `正解為選項三。當年的臺灣報章以神州血脈角度看待她的來訪，而她身為李鴻章外曾孫女，面對盈耳鄉音與離開臺北後多元的南島及日本歷史印記，內心交織著複雜的還鄉期待與身世錯置，終究只剩觀光客的熱情。`
+      }
+    ];
+
+    const quizAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-grid');
+      if (!container) return;
+      container.innerHTML = QUIZ_DATA.map(function(item, qIdx) {
+        const optsHtml = item.options.map(function(opt, oIdx) {
+          return `<button type="button" class="quiz-opt" data-q="${qIdx}" data-o="${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})">${opt}</button>`;
+        }).join('');
+        return `
+          <article class="quiz-card">
+            <div class="quiz-question">${item.q}</div>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="quiz-feedback" id="quiz-fb-${qIdx}"></div>
+          </article>
+        `;
+      }).join('');
+      updateQuizSummary();
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== undefined) return;
+      const item = QUIZ_DATA[qIdx];
+      if (!item) return;
+
+      quizAnswers[qIdx] = oIdx === item.correctIdx;
+
+      const btns = document.querySelectorAll(`.quiz-opt[data-q="${qIdx}"]`);
+      btns.forEach(function(btn, idx) {
+        btn.disabled = true;
+        if (idx === item.correctIdx) {
+          btn.classList.add('is-correct');
+        } else if (idx === oIdx && oIdx !== item.correctIdx) {
+          btn.classList.add('is-wrong');
+        }
+      });
+
+      const fb = document.getElementById(`quiz-fb-${qIdx}`);
+      if (fb) {
+        fb.textContent = (quizAnswers[qIdx] ? '答對了。' : '再對照文本看看：') + item.explanation;
+        fb.classList.add('is-visible');
+      }
+      updateQuizSummary();
+    }
+
+    function updateQuizSummary() {
+      const scoreEl = document.getElementById('quiz-score-text');
+      if (!scoreEl) return;
+      const answeredCount = Object.keys(quizAnswers).length;
+      if (answeredCount === 0) {
+        scoreEl.textContent = `尚未開始作答——請點選任一選項即時檢視解析。`;
+        return;
+      }
+      const correctCount = Object.values(quizAnswers).filter(Boolean).length;
+      scoreEl.textContent = `已完成 ${answeredCount} / ${QUIZ_DATA.length} 題，目前答對 ${correctCount} 題。`;
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '請再按一次確認重設';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = '重設作答紀錄';
+      Object.keys(quizAnswers).forEach(function(k) { delete quizAnswers[k]; });
+      renderQuiz();
+    }
+
+    // Initialize everything on DOM ready
+    document.addEventListener('DOMContentLoaded', function() {
+      selectFormation('classical');
+      buildGraphic();
+      renderGraphic(0);
+      activateStep(0);
+      filterWorks('all', document.querySelector('.filter-row .kiln-btn'));
+      initVignettes();
+      renderQuiz();
+
+      // Scrollama or IntersectionObserver fallback
+      const stepNodes = document.querySelectorAll('.scrolly .step');
+      if (window.scrollama && stepNodes.length > 0) {
+        const sc = window.scrollama();
+        sc.setup({ step: '.scrolly .step', offset: 0.55 })
+          .onStepEnter(function(res) { activateStep(res.index); });
+        window.addEventListener('resize', sc.resize);
+      } else if ('IntersectionObserver' in window) {
+        const ioStep = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              const idx = Number(entry.target.dataset.step || 0);
+              activateStep(idx);
+            }
+          });
+        }, { rootMargin: '-42% 0px -42% 0px', threshold: 0 });
+        stepNodes.forEach(function(n) { ioStep.observe(n); });
+      }
+
+      // One-time reveal for cards
+      const revealItems = document.querySelectorAll('.reveal-item');
+      if ('IntersectionObserver' in window) {
+        const ioReveal = new IntersectionObserver(function(entries, obs) {
+          entries.forEach(function(entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-revealed');
+            obs.unobserve(entry.target);
+          });
+        }, { threshold: 0.1 });
+        revealItems.forEach(function(el) { ioReveal.observe(el); });
+      } else {
+        revealItems.forEach(function(el) { el.classList.add('is-revealed'); });
+      }
+    });
+  </script>
+</body>
+</html>

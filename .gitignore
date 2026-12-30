@@ -1,0 +1,28 @@
+# === web-site-deploy campus PII & secret guard ===
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials*.json
+service-account*.json
+token.json
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.sqlite
+*.db
+*.py
+*.bat
+*.cmd
+*.ps1
+work6/
+work7/
+*名單*
+*個資*
+*成績*
+*學號*
+.DS_Store
+Thumbs.db
+# === end web-site-deploy guard ===
